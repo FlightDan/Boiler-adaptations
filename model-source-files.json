@@ -2170,8 +2170,8 @@
     },
     {
       "path": "scripts/build-decky-control-model.py",
-      "size": 10352,
-      "sha256": "7a9007b5fa32329023d33fd44f542799687c8edc1e76e54d48eab89ad0a519c0"
+      "size": 10930,
+      "sha256": "1029a15c262c6894a13ca57e75e33151b958b806578a7eee9b61d859d8631d9e"
     },
     {
       "path": "scripts/build-fingerprint-overlay.py",

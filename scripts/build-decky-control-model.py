@@ -23,6 +23,12 @@ FRONTENDS = {
     "charging": ("OXP3-battery", "OXP3 Battery", "brands/onexplayer/common/battery/power/battery-plugin-index.js"),
     "oxp3-light": ("OXP3-Light", "OXP3 Light", "common/decky/control-frontends/light/index.js"),
 }
+LABELS = {
+    "oxp3-cpu": {"en": "Boiler CPU Control", "zh": "Boiler 处理器控制"},
+    "oxp3-fan": {"en": "Boiler Fan Control", "zh": "Boiler 风扇控制"},
+    "charging": {"en": "Boiler Battery Control", "zh": "Boiler 电池控制"},
+    "oxp3-light": {"en": "Boiler Lighting Control", "zh": "Boiler 灯效控制"},
+}
 
 
 def record(content):
@@ -114,6 +120,7 @@ def build(base, base_manifest, loader, output, version, commit, installer_root):
     selected = {}
     for group, (folder, identity, source_path) in FRONTENDS.items():
         capability = capabilities["oxp3:" + group]
+        capability.update(name=LABELS[group], **LABELS[group])
         if capability["available"] is not True:
             continue
         payload = integration[group]
@@ -188,6 +195,8 @@ def build(base, base_manifest, loader, output, version, commit, installer_root):
         anchor = record(content)["sha256"]
         validate_package(package, expected_manifest_sha256=anchor)
         assert_gates(manifest, "Decky presentation package")
+        if any(capabilities["oxp3:" + group]["name"] != label for group, label in LABELS.items()):
+            raise ValueError("Shared control names differ from model capability labels")
         provider.verify(package, provider_lock)
         result = {"id": manifest["id"], "version": version, "source_commit": commit,
                   "manifest_sha256": anchor, "changed": sorted(replacement), "official_release": False}
