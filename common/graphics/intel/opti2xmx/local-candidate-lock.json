@@ -4,16 +4,16 @@
   "repository": "FlightDan/Opti2XMX",
   "source_commit": "9898ad87a9a395b72c2c663ae06c855e12377764",
   "plugin": {
-    "version": "0.3.6-dev.3",
-    "name": "opti2xmx-0.3.6-dev.3.zip",
-    "size": 1491126,
-    "sha256": "e875c4066ed7792923f9565277a96c4be0e1d67f7d0df0c0a09772bba950f207",
+    "version": "0.3.6-dev.4",
+    "name": "opti2xmx-0.3.6-dev.4.zip",
+    "size": 1491387,
+    "sha256": "96bb4dcdb77faeaa688c6f3f9167a675f8c282188201834329b197e8b5daf832",
     "files": {
       "LICENSE": "9cf448c34a21ce7a4f637264c7bc89ed46403ad939d08aa1d35584a975ad354d",
       "README.md": "4d15444224240120d799c0a5ec6e9add29970296c659a314ef06ccef0102743b",
       "README.zh-CN.md": "8425052ba1fcd72d8d30e27ff68fc5eb22e2a04a7741eeb283944352d59d14e3",
       "THIRD_PARTY_NOTICES.md": "fb112ce2c4a52c275b92eec29c4289fefe908ba897ffb7c7579dcdb218d2d6ff",
-      "dist/index.js": "88409576b269c6acc6d343a563bbc302a6fa75e1ce1520f7192849fda72e253e",
+      "dist/index.js": "d229ef04095c9f31d021204ba6c582084570f14526737147ba3b2eeae3ae3276",
       "docs/FRAME_GENERATION.md": "0545d10c945e1065f750d0ce88ddbdbacf16a69c393912d9495053c20c05a18c",
       "docs/FSR_XMX.md": "9213f79698177320aa69688c4ead83f55511881b181d3981e5bc99fb3522af4d",
       "docs/RUNTIME.md": "53d2c4734e681c6d585237a1b7437d5f9dce07141b22cb2133897928a42c30d4",
@@ -38,10 +38,10 @@
       "fsr_compat/sources/fsr_compat/test_fsrxdec.py": "74fb24e110e65da305a0f2bc0e16acec46114e27dffbc5fd53259b9bd0faa8c9",
       "fsr_compat/sources/wimlib-1.14.5.tar.gz": "84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194",
       "main.py": "f2c6d32b1d8f334cd01b90536795b4e1e0d6ad7e23c66124fc02a9db4af0638c",
-      "manager.py": "e8b7c37340535255db1d15877345664f08f8ef273ad3e61a4462c8bc1013b840",
+      "manager.py": "caa425f7c3eb3eee887ac5181b122544aac1c863cb4ed5fc49d3f204c40b69b7",
       "opti-archive-files.json": "03ab5389cc7f087f095295b2a9a7414389232857ba59eb74ce2325ac8f0dbe2a",
-      "opti.py": "adf8e65a837046a8f3938e0fdc3d8b5c7f6c4a31dd12b792bbb0050e6513658f",
-      "package.json": "6069a5178d283c96ac0f35bbdaa27c921add685192e09120aba299b411c4132b",
+      "opti.py": "f79e073dd3ddbeb3eff2de7669d6f1dfe5ff30d56bc98a0458443fe845c5207c",
+      "package.json": "6e32975e7727277786638fc884de14150f77789115be2068eb75a92d98fd4454",
       "per_game.py": "7010dee7e448c7c7cb643a7c8c3703ca5b926814f25ab6d82f92bcf380a464f0",
       "plugin.json": "60120e7e4d1914b49805c1a3499bffc43c3833e5190b3896d0f8f3ab72482bcf",
       "runtime-source.json": "79fe3392eea8a3ea183f53f20ab18481843f254c1a616c071eb003a9637787ce",
@@ -56,7 +56,7 @@
     "url": "https://github.com/FlightDan/Opti2XMX/releases/download/v0.3.5/opti2xmx-xmx-runtime-20261119.tar.gz"
   },
   "candidate_patch": {
-    "source": "opti2xmx-prefix-ready.patch",
-    "sha256": "6e41caffb1fa8cf139abb3f448ae6f74dc8ef5f65eb50c5c2f360fd93772f4c2"
+    "source": "opti2xmx-repair.patch",
+    "sha256": "d0c3d5ded028f5a6d1dbf3c70e687dce1440ece4c1a638ef1ed70efb6eeea7c3"
   }
 }
