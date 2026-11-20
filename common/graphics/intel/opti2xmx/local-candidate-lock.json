@@ -4,22 +4,22 @@
   "repository": "FlightDan/Opti2XMX",
   "source_commit": "9898ad87a9a395b72c2c663ae06c855e12377764",
   "plugin": {
-    "version": "0.3.6-dev.4",
-    "name": "opti2xmx-0.3.6-dev.4.zip",
-    "size": 1491387,
-    "sha256": "96bb4dcdb77faeaa688c6f3f9167a675f8c282188201834329b197e8b5daf832",
+    "version": "0.3.6-dev.7",
+    "name": "opti2xmx-0.3.6-dev.7.zip",
+    "size": 1492888,
+    "sha256": "67a9d3bc4ffe0f9e9be01ba48a15a21f6823f53c18ce6af6d20e076c8f3ece29",
     "files": {
       "LICENSE": "9cf448c34a21ce7a4f637264c7bc89ed46403ad939d08aa1d35584a975ad354d",
       "README.md": "4d15444224240120d799c0a5ec6e9add29970296c659a314ef06ccef0102743b",
       "README.zh-CN.md": "8425052ba1fcd72d8d30e27ff68fc5eb22e2a04a7741eeb283944352d59d14e3",
       "THIRD_PARTY_NOTICES.md": "fb112ce2c4a52c275b92eec29c4289fefe908ba897ffb7c7579dcdb218d2d6ff",
-      "dist/index.js": "d229ef04095c9f31d021204ba6c582084570f14526737147ba3b2eeae3ae3276",
+      "dist/index.js": "6bcecbe4bd98c3cd820a821fa2282956c79de6d18d8dfa58ec431c815225e221",
       "docs/FRAME_GENERATION.md": "0545d10c945e1065f750d0ce88ddbdbacf16a69c393912d9495053c20c05a18c",
-      "docs/FSR_XMX.md": "9213f79698177320aa69688c4ead83f55511881b181d3981e5bc99fb3522af4d",
+      "docs/FSR_XMX.md": "daa6610e59f6d1a6fd7950bfa35d5a52e309fb6238ecc8d5ccaf870df153111b",
       "docs/RUNTIME.md": "53d2c4734e681c6d585237a1b7437d5f9dce07141b22cb2133897928a42c30d4",
       "download_progress.py": "b583686246be05c098a8a510e5ee89dfb31dd75f502c4057a0242b8955423e1f",
       "fsr-source.json": "b072cc521d7b3215a8b375b0f7fc534a42fc803ff84e856abe5f5ee273c5ffd1",
-      "fsr.py": "889fe528ebc7ffc8236f04c08652378cd11ad00e469589674db5cfbcb0dedaca",
+      "fsr.py": "7847456eaf2d1170ee4b9a60eac6544c2e8245a9c11d29082e660d1c1bf485f8",
       "fsr_cm.py": "26c1c14e2fd0e347cc7e4dc10a8f6ad7ae8e977d7efb34e0aeb0078aeb322e55",
       "fsr_compat/bin/fsrxdec.dll": "db8a6260fa6b29d46d7c7b4dcaf7c347fdccc6e9adab5fbe97039066eddd22cf",
       "fsr_compat/bin/libwim-15.dll": "ba853ee1e3fc5f5798581f02e8e066ba07a0a2375f0bf444fe981431fd508495",
@@ -37,11 +37,11 @@
       "fsr_compat/sources/fsr_compat/fsrxdec.def": "1c696ba0902bc653dabb2f741e2cf7a3191b2035fc43253beb5e85b8edb38a77",
       "fsr_compat/sources/fsr_compat/test_fsrxdec.py": "74fb24e110e65da305a0f2bc0e16acec46114e27dffbc5fd53259b9bd0faa8c9",
       "fsr_compat/sources/wimlib-1.14.5.tar.gz": "84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194",
-      "main.py": "f2c6d32b1d8f334cd01b90536795b4e1e0d6ad7e23c66124fc02a9db4af0638c",
-      "manager.py": "caa425f7c3eb3eee887ac5181b122544aac1c863cb4ed5fc49d3f204c40b69b7",
+      "main.py": "8cbddee5d183cbf6460f6aa71bc9aa4b2a8b02663e4a8385e1f92d0b9538254e",
+      "manager.py": "4f7f289359917bf9d44484cd259329e73d09b343d1d62500608b79651e1e5976",
       "opti-archive-files.json": "03ab5389cc7f087f095295b2a9a7414389232857ba59eb74ce2325ac8f0dbe2a",
-      "opti.py": "f79e073dd3ddbeb3eff2de7669d6f1dfe5ff30d56bc98a0458443fe845c5207c",
-      "package.json": "6e32975e7727277786638fc884de14150f77789115be2068eb75a92d98fd4454",
+      "opti.py": "edef11e8c4402f50446c434ce20bc35a5a58fe003ff4cdf98831fbbe5134bdb9",
+      "package.json": "82c277cc8d49e0bca3f29da7ed94329403d8196662925517375a4b167ac7e213",
       "per_game.py": "7010dee7e448c7c7cb643a7c8c3703ca5b926814f25ab6d82f92bcf380a464f0",
       "plugin.json": "60120e7e4d1914b49805c1a3499bffc43c3833e5190b3896d0f8f3ab72482bcf",
       "runtime-source.json": "79fe3392eea8a3ea183f53f20ab18481843f254c1a616c071eb003a9637787ce",
@@ -56,7 +56,7 @@
     "url": "https://github.com/FlightDan/Opti2XMX/releases/download/v0.3.5/opti2xmx-xmx-runtime-20261119.tar.gz"
   },
   "candidate_patch": {
-    "source": "opti2xmx-repair.patch",
-    "sha256": "d0c3d5ded028f5a6d1dbf3c70e687dce1440ece4c1a638ef1ed70efb6eeea7c3"
+    "source": "opti2xmx-fsr-native.patch",
+    "sha256": "83404d5a8d452b78ca8aa7cc791e74d91902f206c2e6c1db41bfc33f5853d807"
   }
 }
