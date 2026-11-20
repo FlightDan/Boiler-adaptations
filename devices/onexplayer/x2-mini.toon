@@ -175,17 +175,17 @@ components[36]:
     recommendation: conditional
     default: false
     dependencies: []
-    sources[1]: brands/onexplayer/x2-mini/scripts/integration.py
-    status: shared_oxp3_implementation
-    notes: 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。
+    sources[4]: brands/onexplayer/x2-mini/scripts/integration.py,brands/onexplayer/x2-mini/current/fan/module-lock.json,brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch,licenses/GPL-2.0.txt
+    status: external_locked_runtime
+    notes: X2 专用模块按明确锁定输入提供；内核及硬件验收待完成。
   - id: oxp3-fan
     name: OXP3 风扇 · 自动与曲线
     recommendation: optional
     default: false
     dependencies[2]: fan-driver,decky
-    sources[1]: brands/onexplayer/x2-mini/scripts/integration.py
-    status: shared_oxp3_implementation
-    notes: 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。
+    sources[3]: brands/onexplayer/x2-mini/scripts/integration.py,brands/onexplayer/x2-mini/current/fan/fan.py,brands/onexplayer/x2-mini/current/fan/main.py
+    status: model_implementation_unverified
+    notes: 风扇转速不可用时保留温度显示；实际硬件控制和恢复待验收。
   - id: oxp3-cpu
     name: OXP3 CPU · EPP 与分组限频
     recommendation: optional
@@ -207,7 +207,7 @@ components[36]:
     recommendation: optional
     default: false
     dependencies[2]: fan-driver,decky
-    sources[4]: brands/onexplayer/common/battery/power/battery-plugin-main.py,brands/onexplayer/common/battery/power/battery-plugin-index.js,brands/onexplayer/x2-mini/current/power/battery_control.py,brands/onexplayer/x2-mini/current/battery-compat.service
+    sources[5]: brands/onexplayer/common/battery/power/battery-plugin-main.py,brands/onexplayer/common/battery/power/battery-plugin-index.js,brands/onexplayer/x2-mini/current/power/battery_control.py,brands/onexplayer/x2-mini/current/battery-compat.service,brands/onexplayer/common/battery/battery_control.py
     status: shared_oxp3_implementation
     notes: 电量遥测与机型适用的充电控制；S4 由独立插件管理。
   - id: s2s4

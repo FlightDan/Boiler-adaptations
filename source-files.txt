@@ -143,6 +143,10 @@ brands/onexplayer/x2-mini/bridge/scripts/build.py
 brands/onexplayer/x2-mini/bridge/source-lock.json
 brands/onexplayer/x2-mini/common-device-sources.toon
 brands/onexplayer/x2-mini/current/battery_control.py
+brands/onexplayer/x2-mini/current/fan/fan.py
+brands/onexplayer/x2-mini/current/fan/main.py
+brands/onexplayer/x2-mini/current/fan/module-lock.json
+brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch
 brands/onexplayer/x2-mini/current/fingerprint/69-boiler-x2-fingerprint.rules
 brands/onexplayer/x2-mini/manifest.json
 brands/onexplayer/x2-mini/model.md
@@ -628,6 +632,7 @@ records/migrations/common-device-resource-ownership-20261103.json
 records/migrations/fingerprint-dual-libfprint-20261109.md
 records/migrations/fingerprint-provider-separation-20261108.md
 records/migrations/generic-model-candidate-20261104.md
+records/migrations/x2-fan-repair-20261120.md
 records/migrations/x2-installer-catalog-entrypoints-20261104.json
 records/oxp3-shared-base/opti031-inputs.json
 records/release-preservation-proof-20261104.json
@@ -675,6 +680,7 @@ scripts/build-keyboard-runtime.py
 scripts/build-shared-base.py
 scripts/build-upstream-repairs.py
 scripts/build-x2-complete.py
+scripts/build-x2-repair-model.py
 scripts/check-consolidation.py
 scripts/common-device-sources.py
 scripts/derive-legacy-maintenance.py
@@ -703,6 +709,7 @@ tests/test_model_source_inventory.py
 tests/test_parser_authentication.py
 tests/test_registry.py
 tests/test_x2_catalog_entrypoints.py
+tests/test_x2_fan.py
 toon-parser-lock.json
 upstream-source-lock.json
 vendor/toon-parser-lock.json

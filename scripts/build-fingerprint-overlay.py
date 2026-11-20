@@ -76,6 +76,38 @@ def digest(data): return hashlib.sha256(data).hexdigest()
 def encoded(data): return (json.dumps(data, ensure_ascii=False, indent=2)+'\n').encode()
 
 
+
+def fte3600_payload(module_path):
+    """Read the exact X2 Mini glue and its source evidence for a package build."""
+    if module_path is None:
+        raise ValueError('X2 requires an explicit locked FTE3600 module')
+    lock_path = prep.native.member(SOURCE_ROOT, FTE_DIR + 'module-lock.json')
+    lock_data = lock_path.read_bytes()
+    lock = json.loads(lock_data)
+    if lock.get('size') != FTE_MODULE_SIZE or lock.get('sha256') != FTE_MODULE_SHA256:
+        raise ValueError('Unexpected FTE3600 module lock')
+    module_data = Path(module_path).read_bytes()
+    if len(module_data) != FTE_MODULE_SIZE or digest(module_data) != FTE_MODULE_SHA256:
+        raise ValueError('FTE3600 module differs from locked bytes')
+    source_lock = json.loads((SOURCE_ROOT / 'fingerprint-source-lock.json').read_bytes())
+    sources = {row['path']: row for row in source_lock['files']}
+    payload = {}
+    for name, (target, mode) in FTE_TARGETS.items():
+        if name == 'fte3600.ko':
+            data = module_data
+        else:
+            path = FTE_DIR + name
+            record = sources[path]
+            data = prep.native.member(SOURCE_ROOT, path).read_bytes()
+            if len(data) != record['size'] or digest(data) != record['sha256']:
+                raise ValueError('FTE3600 file differs from locked bytes: ' + path)
+        payload['fingerprint/fte3600/' + name] = (data, target, mode)
+    license_data = prep.native.member(SOURCE_ROOT, 'licenses/GPL-2.0.txt').read_bytes()
+    payload['fingerprint/evidence/fte3600-module-lock.json'] = (lock_data, None, 0o644)
+    payload['fingerprint/licenses/fte3600-GPL-2.0.txt'] = (license_data, None, 0o644)
+    return payload
+
+
 def release_archive(stage, archive, package, rows):
     modes = {}
     for component in package['components']:
@@ -204,13 +236,7 @@ def build(base, base_sha256, runtime, native_sha256, source_sha256, output, mode
         raise ValueError('Expected matching supported model base without fingerprint component')
     pam_data = read_pam_input(pam_module)
     if identity == 'device:x2-mini':
-        if fte_module is None: raise ValueError('X2 requires an explicit locked FTE3600 module')
-        lock = json.loads((SOURCE_ROOT/FTE_DIR/'module-lock.json').read_bytes())
-        if lock.get('size') != FTE_MODULE_SIZE or lock.get('sha256') != FTE_MODULE_SHA256:
-            raise ValueError('Unexpected FTE3600 module lock')
-        module_data = Path(fte_module).read_bytes()
-        if len(module_data) != lock['size'] or digest(module_data) != lock['sha256']:
-            raise ValueError('FTE3600 module differs from locked bytes')
+        fte_payload = fte3600_payload(fte_module)
         if not release: package_version = X2_VERSION
     elif fte_module is not None:
         raise ValueError('FTE3600 module is X2-only')
@@ -263,9 +289,13 @@ def build(base, base_sha256, runtime, native_sha256, source_sha256, output, mode
                     stage/'fingerprint/licenses/kde-keyboard/source-lock.json')
     add(pam_data, 'fingerprint/kde/pam_fprintd.so', 'usr/lib/security/pam_fprintd.so', 0o755)
     if identity == 'device:x2-mini':
-        for name, (target, mode) in FTE_TARGETS.items():
-            data = module_data if name == 'fte3600.ko' else confined(prepared/'sources', FTE_DIR+name).read_bytes()
-            add(data, 'fingerprint/fte3600/'+name, target, mode)
+        for name, (data, target, mode) in fte_payload.items():
+            if target is not None:
+                add(data, name, target, mode)
+            else:
+                output_file = confined(stage, name)
+                output_file.parent.mkdir(parents=True, exist_ok=True)
+                output_file.write_bytes(data)
     native_manifest = json.loads((prepared/'native/runtime-manifest.json').read_bytes())
     for row in native_manifest['files']:
         name = row['path']
@@ -302,10 +332,6 @@ def build(base, base_sha256, runtime, native_sha256, source_sha256, output, mode
     shutil.copyfile(SOURCE_ROOT/PAM_LOCK, stage/'fingerprint/evidence/pam-module-lock.json')
     (stage/'fingerprint/licenses').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(SOURCE_ROOT/'licenses/GPL-2.0.txt', stage/'fingerprint/licenses/pam-fprintd-GPL-2.0.txt')
-    if identity == 'device:x2-mini':
-        shutil.copyfile(SOURCE_ROOT/FTE_DIR/'module-lock.json', stage/'fingerprint/evidence/fte3600-module-lock.json')
-        (stage/'fingerprint/licenses').mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SOURCE_ROOT/'licenses/GPL-2.0.txt', stage/'fingerprint/licenses/fte3600-GPL-2.0.txt')
     package['components'].append(component); package['shared_adaptations']['components'].append(component['id'])
     package['shared_adaptations'].setdefault('warnings',[]).append('Experimental fingerprint unlock requires hardware validation and takes effect after reboot.')
     rows=[]

@@ -90,8 +90,8 @@
     },
     {
       "path": "brands/onexplayer/common/battery/power/test_power_backend.py",
-      "size": 2889,
-      "sha256": "1dc8abaec77419585a703533d2c4f5a736266c7933879d4ae418a7c1993a72fd"
+      "size": 5375,
+      "sha256": "bbfd43ce1a2bd2199f698fcf271b307648de9b4d3e9a81758a98dfb9beddddb6"
     },
     {
       "path": "brands/onexplayer/common/battery/sleep-router.conf",
@@ -769,6 +769,26 @@
       "sha256": "c53c91e39cf96f869bc5aec56338313087626edf2bc4466d1f31520e153f8d0e"
     },
     {
+      "path": "brands/onexplayer/x2-mini/current/fan/fan.py",
+      "size": 5513,
+      "sha256": "00ba951c26cced5ba23cae90355056e985ca238a5e1a248ef82f4c6d69a74293"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/main.py",
+      "size": 1514,
+      "sha256": "7d02c2c33f13af4a2978fd6ffc4baa67ad4c0ec522f43f292f68692233a44c95"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/module-lock.json",
+      "size": 1224,
+      "sha256": "1849d76e15ef523542b1316773581553b0c2cd495df209571e99b1df2499be2e"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch",
+      "size": 351,
+      "sha256": "49253ffd57e93672dc98a1b15889c335c2429d382357d4cd5dfeb49d6256114f"
+    },
+    {
       "path": "brands/onexplayer/x2-mini/current/fingerprint/69-boiler-x2-fingerprint.rules",
       "size": 1520,
       "sha256": "72f6699907d549caa7123a3dff5954f62a048a9ce0b522588392841e2620c5b6"
@@ -795,18 +815,18 @@
     },
     {
       "path": "brands/onexplayer/x2-mini/current/power/battery_control.py",
-      "size": 804,
-      "sha256": "54fbb98cbb3e11853a2275c8aeceb15bb29ec2a601266d0dd68b7d0bcc83e69c"
+      "size": 1781,
+      "sha256": "1df9ce481ea83d79d9074f0493744a0d75cd1cd5c7f7610226f0b55b6938a71c"
     },
     {
       "path": "brands/onexplayer/x2-mini/manifest.json",
-      "size": 19466,
-      "sha256": "847d75e83f6191d8b3a32ded10415aa914162939f3d0a59ff4c06568fdf5f704"
+      "size": 19767,
+      "sha256": "2def4ba9d097fb320f175454add82b4210a21c884ef1ac6efb6d9b8e9965e968"
     },
     {
       "path": "brands/onexplayer/x2-mini/model.md",
-      "size": 9348,
-      "sha256": "0ab02679bf4b6451f9d528cf00387d3111a6117836e60257f614af7559214a35"
+      "size": 9306,
+      "sha256": "84baec7cb12155e6bf33b0f0339f38dbe9e4da745307b6876681f46b51f1ca85"
     },
     {
       "path": "brands/onexplayer/x2-mini/scripts/build-x2-hdr-overlay.py",
@@ -1720,8 +1740,8 @@
     },
     {
       "path": "devices/onexplayer/x2-mini.toon",
-      "size": 19823,
-      "sha256": "ee9009504be0b79c32a173d07115100540e27aefb868092a5fd097bbaf17e916"
+      "size": 20058,
+      "sha256": "4dd0943643e0c27761fe61737da7c95d511cd1c9b5c7697d061817ff0411e8fa"
     },
     {
       "path": "docs/ADAPTATIONS.md",
@@ -1882,6 +1902,11 @@
       "path": "records/migrations/shared-kde-pam-module-20261114.md",
       "size": 803,
       "sha256": "5e096167bac460372e8f062457edeede20e9ff099746d590a15c11be61c5a0a0"
+    },
+    {
+      "path": "records/migrations/x2-fan-repair-20261120.md",
+      "size": 1188,
+      "sha256": "64e9195dc0b4fbef9b344c39c90d82b7a54e6ef43ba201bcd56ff186bf0b9ca6"
     },
     {
       "path": "records/migrations/x2-fte3600-overlay-20261114.md",
@@ -2100,8 +2125,8 @@
     },
     {
       "path": "scripts/build-fingerprint-overlay.py",
-      "size": 23512,
-      "sha256": "2ab2339abe46b5e8f9f48618873fed43fb60c46742bb13d23c6fa2c589715811"
+      "size": 24452,
+      "sha256": "b5ff4a678b4cffffeaf20dc5252ab87cebe1174995f495170d900a8b919c1a2b"
     },
     {
       "path": "scripts/build-index.py",
@@ -2137,6 +2162,11 @@
       "path": "scripts/build-x2-complete.py",
       "size": 20269,
       "sha256": "88dd710dc90be4059d855bc85dc8cc285a57c5420727fba3d5957e1365671475"
+    },
+    {
+      "path": "scripts/build-x2-repair-model.py",
+      "size": 8258,
+      "sha256": "3143c42b8f091f83edf8f88f291946c55039ecafead3dcc93dc57a1f46119df0"
     },
     {
       "path": "scripts/common-device-sources.py",
@@ -2185,8 +2215,8 @@
     },
     {
       "path": "source-files.txt",
-      "size": 53312,
-      "sha256": "20768213a3bcde363bb0f4073585ca51748a01b5e4e87f7409dd50a13d1dc86d"
+      "size": 53613,
+      "sha256": "d8e32b89ac3ac59af333e1d3a92a1eb0e5785553f94e3a22e13d72107ed94897"
     },
     {
       "path": "source-lock.json",
@@ -2262,6 +2292,11 @@
       "path": "tests/test_x2_catalog_entrypoints.py",
       "size": 1741,
       "sha256": "d698d0e43212bcd16487ffc5deb297459109a6395bd316ee8b4cdd7403ee9f7e"
+    },
+    {
+      "path": "tests/test_x2_fan.py",
+      "size": 2074,
+      "sha256": "b44533741a79ee31994bd859309fc0d60621aed0c3060c31f800527cc1e8138a"
     },
     {
       "path": "tests/test_x2_hdr_overlay.py",

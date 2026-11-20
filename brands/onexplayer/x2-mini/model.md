@@ -29,8 +29,8 @@
 | manager | SteamOS Manager 状态与错误修复 | 推荐 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
 | native-tdp | 原生 TDP 10–40W 控制 | 条件适用 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：manager |
 | overlay | CPU/GPU/APU 功耗与 PVRAM 叠加层 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
-| fan-driver | OXP3 风扇与充电接口驱动 | 条件适用 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
-| oxp3-fan | OXP3 风扇 · 自动与曲线 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：fan-driver、decky |
+| fan-driver | OXP3 风扇与充电接口驱动 | 条件适用 | X2 专用模块按明确锁定输入提供；内核及硬件验收待完成。 |
+| oxp3-fan | OXP3 风扇 · 自动与曲线 | 可选 | 风扇转速不可用时保留温度显示；实际硬件控制和恢复待验收；依赖：fan-driver、decky |
 | oxp3-cpu | OXP3 CPU · EPP 与分组限频 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
 | intel-cpu-microcode | Intel CPU 微码 · Panther Lake | 可选 | 可选构件，默认留空。安装与维护均使用 onexplayer-intel-microcode-v1 早期 initramfs 事务，按 CPUID 和平台标志匹配并保留原启动文件供恢复。OXP3 B 槽已验证 0x11d，X2 Mini 真机待验收。 |
 | charging | X2 Mini Battery · 电池遥测 | 可选 | 电量遥测与机型适用的充电控制；S4 由独立插件管理；依赖：fan-driver、decky |

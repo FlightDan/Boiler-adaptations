@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "X2FanModuleBuildInput",
+  "kernel": "7.2.4-valve1-1-neptune-72-g5ab4af5e2eb9",
+  "module": {
+    "size": 471576,
+    "sha256": "fc73bb5600bc7754be3c34bb21f1210a8cc2bc40fea7191e32015e7e1ff2adc6"
+  },
+  "source": {
+    "description": "Retained oxpec.c with existing OXP3 and ACPI lock-release changes",
+    "sha256": "9bca8a14d7b98b37387b9982f5d6f323a71d558209e3fefe43b305cc8ce44d93",
+    "patched_sha256": "0733ea59a115c2705ea9693e53ae9af3b18c386b1dfb6b1b2e72ace4246b5062",
+    "upstream_mirror_equivalence_verified": false
+  },
+  "patch": {
+    "path": "brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch",
+    "upstream": "https://lists.openwall.net/linux-kernel/2026/11/01/102",
+    "size": 351,
+    "sha256": "49253ffd57e93672dc98a1b15889c335c2429d382357d4cd5dfeb49d6256114f"
+  },
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "path": "licenses/GPL-2.0.txt"
+  },
+  "build": {
+    "kernel_headers_sha256": "c038a1443e0baf0b33d869747e027056beb28f4a619e235fa624403a1918de6a",
+    "compiler": "GCC 16.1.1 20260625",
+    "btf_modules": false,
+    "retained_manifest_sha256": "30b6e2b044bf89b1c75af5cca9fba3e80354e192963a873527f9677505cb0f13"
+  },
+  "hardware_acceptance": false
+}
