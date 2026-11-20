@@ -1,4 +1,4 @@
-// OXP3 Light 0.1.1. Native Steam/Decky UI, matching OXP3 CPU/Fan/Battery.
+// Native Steam/Decky lighting controls.
 // HueSync/hhd protocol provenance and licenses accompany this distribution.
 const R=window.SP_REACT,U=window.DFL,h=R.createElement;
 const api=window.__DECKY_SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_deckyLoaderAPIInit.connect(2,"OXP3 Light");
@@ -51,14 +51,14 @@ function pluginTranslation(catalog) {
 }
 // END BOILER PLUGIN LOCALE
 const tr = pluginTranslation({
-  "OXP3 Light": { ja: "OXP3 ライティング", ko: "OXP3 조명", de: "OXP3-Beleuchtung", fr: "Éclairage OXP3", es: "Iluminación OXP3", "zh-TW": "OXP3 燈效" },
-  "About OXP3 Light": {
-    "ja": "OXP3 Light について",
-    "ko": "OXP3 Light 정보",
-    "de": "Über OXP3 Light",
-    "fr": "À propos d’OXP3 Light",
-    "es": "Acerca de OXP3 Light",
-    "zh-TW": "關於 OXP3 Light"
+  "Boiler Lighting Control": { ja: "Boiler ライティング設定", ko: "Boiler 조명 제어", de: "Boiler Beleuchtungssteuerung", fr: "Réglages de l’éclairage Boiler", es: "Control de iluminación de Boiler", "zh-TW": "Boiler 燈效控制" },
+  "About Boiler Lighting": {
+    "ja": "Boiler ライティングについて",
+    "ko": "Boiler 조명 정보",
+    "de": "Über Boiler Beleuchtung",
+    "fr": "À propos de l’éclairage Boiler",
+    "es": "Acerca de la iluminación de Boiler",
+    "zh-TW": "關於 Boiler 燈效"
   },
   "Applying…": {
     "ja": "適用中…",
@@ -317,9 +317,10 @@ function Content(){
         failed[zone]?row("failure",h("div",{role:"alert",style:{color:"#ffb4b4"}},failed[zone])):null,
         failed[zone]?row("retry-zone",h(U.ButtonItem,{layout:"below",disabled:!!active||disabled,onClick:()=>apply(zone)},tr("Retry lighting","重试灯光设置"))):null);
     }),
-    h(U.PanelSection,{title:tr("About OXP3 Light","关于 OXP3 Light")},
+    h(U.PanelSection,{title:tr("About Boiler Lighting","关于 Boiler 灯效")},
       row("limits",h("div",{style:{fontSize:12}},tr("Solid colors only. Slider changes apply when adjustment ends; presets and switches apply immediately. Settings are not replayed on load or resume.","仅支持纯色。滑块调整结束后自动应用，预设颜色和开关立即生效。加载及唤醒时不自动重放设置。"))),
       row("authors",h("div",{style:{fontSize:12}},"0.1.1 · HueSync: honjow / HHHHanasak1 · HHD: Antheas Kapenekakis"))));
 }
-const icon=()=>h("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:1.7,"aria-hidden":true},h("path",{d:"M8 17h8M9 20h6M8 14a7 7 0 1 1 8 0v3H8z"}));
-export default()=>({title:h("div",null,tr("OXP3 Light","OXP3 灯效")),content:h(Content),icon:icon(),onDismount(){disposed=true;readSequence++;queue.clear();listeners.clear();}});
+const icon=()=>h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false", style: { display: "block", flexShrink: 0 } },
+    h("path", { d: "M8 18v-2a6 6 0 1 1 8 0v2ZM9 22h6M12 1v2M4.2 4.2l1.5 1.5M19.8 4.2l-1.5 1.5M2 11h2m16 0h2" }));
+export default()=>({titleView:h("div",null,tr("Boiler Lighting Control","Boiler 灯效控制")),content:h(Content),icon:icon(),onDismount(){disposed=true;readSequence++;queue.clear();listeners.clear();}});

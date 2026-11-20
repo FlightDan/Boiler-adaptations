@@ -57,12 +57,12 @@ const tr = pluginTranslation({
   "Balanced curve": { ja: "バランス曲線", ko: "균형 곡선", de: "Ausgewogene Kurve", fr: "Courbe équilibrée", es: "Curva equilibrada", "zh-TW": "均衡曲線" },
   "Performance curve": { ja: "冷却優先の曲線", ko: "냉각 우선 곡선", de: "Kurve für stärkere Kühlung", fr: "Courbe de refroidissement renforcé", es: "Curva de refrigeración intensiva", "zh-TW": "高散熱曲線" },
   "Custom curve": { ja: "カスタム曲線", ko: "사용자 지정 곡선", de: "Benutzerdefinierte Kurve", fr: "Courbe personnalisée", es: "Curva personalizada", "zh-TW": "自訂曲線" },
-  "ONEXPLAYER 3 fan": { ja: "ONEXPLAYER 3 ファン", ko: "ONEXPLAYER 3 팬", de: "ONEXPLAYER 3 Lüfter", fr: "Ventilateur ONEXPLAYER 3", es: "Ventilador de ONEXPLAYER 3", "zh-TW": "ONEXPLAYER 3 風扇" },
+  "Fan controls": { ja: "ファン制御", ko: "팬 제어", de: "Lüftersteuerung", fr: "Réglages du ventilateur", es: "Control del ventilador", "zh-TW": "風扇控制" },
   "Reading…": { ja: "読み込み中…", ko: "읽는 중…", de: "Wird gelesen…", fr: "Lecture…", es: "Leyendo…", "zh-TW": "讀取中…" },
   "Full speed at 85°C. Speed decreases are delayed. Stopping control restores firmware auto.": { ja: "85°C で最高回転になります。回転数の低下には遅延があります。制御を停止するとファームウェアの自動制御に戻ります。", ko: "85°C에서 최대 속도로 회전합니다. 감속은 지연됩니다. 제어를 중지하면 펌웨어 자동 모드로 돌아갑니다.", de: "Bei 85 °C läuft der Lüfter auf höchster Stufe. Die Drehzahl sinkt verzögert. Beim Beenden übernimmt wieder die Firmware.", fr: "Le ventilateur tourne à plein régime à 85 °C. La vitesse diminue avec un délai. L’arrêt du contrôle réactive le mode automatique du micrologiciel.", es: "El ventilador funciona a máxima velocidad a 85 °C. La velocidad disminuye con retraso. Al detener el control, se restablece el modo automático del firmware.", "zh-TW": "85°C 時全速運轉，降低轉速會延遲。停止控制後會恢復韌體自動控制。" },
   "{temperature}°C fan speed": { ja: "{temperature}°C でのファン回転数", ko: "{temperature}°C에서 팬 속도", de: "Lüfterdrehzahl bei {temperature} °C", fr: "Vitesse du ventilateur à {temperature} °C", es: "Velocidad del ventilador a {temperature} °C", "zh-TW": "{temperature}°C 風扇轉速" },
   "Apply custom curve": { ja: "カスタム曲線を適用", ko: "사용자 지정 곡선 적용", de: "Benutzerdefinierte Kurve anwenden", fr: "Appliquer la courbe personnalisée", es: "Aplicar curva personalizada", "zh-TW": "套用自訂曲線" },
-  "OXP3 Fan": { ja: "OXP3 ファン", ko: "OXP3 팬", de: "OXP3-Lüfter", fr: "Ventilateur OXP3", es: "Ventilador de OXP3", "zh-TW": "OXP3 風扇" },
+  "Boiler Fan Control": { ja: "Boiler ファン制御", ko: "Boiler 팬 제어", de: "Boiler Lüftersteuerung", fr: "Réglages du ventilateur Boiler", es: "Control del ventilador de Boiler", "zh-TW": "Boiler 風扇控制" },
 });
 function Content(){
   const [data,setData]=R.useState(null);
@@ -74,7 +74,7 @@ function Content(){
   const apply=async(mode)=>{setBusy(true);setError("");try{const config={mode};if(mode==="custom")config.points=[...values.map((v,i)=>[40+i*10,v]),[85,100]];setData(await configureCall(config));}catch(e){setError(String(e));}finally{setBusy(false);}};
   const names={auto:tr("Firmware auto","固件自动"),balanced:tr("Balanced curve","均衡曲线"),performance:tr("Performance curve","高散热曲线"),custom:tr("Custom curve","自定义曲线")};
   const s=data?.status||{};
-  return h(U.PanelSection,{title:tr("ONEXPLAYER 3 fan","ONEXPLAYER 3 风扇")},
+  return h(U.PanelSection,{title:tr("Fan controls","风扇控制")},
     h(U.PanelSectionRow,null,h("div",null,`${names[data?.config?.mode]||tr("Reading…","读取中")} · ${s.rpm??"—"} RPM · ${s.temperature??"—"}°C`)),
     h(U.PanelSectionRow,null,h("div",{style:{fontSize:12,opacity:.8}},tr("Full speed at 85°C. Speed decreases are delayed. Stopping control restores firmware auto.","85°C 全速；降低转速有延迟。停止控制后恢复至固件自动。"))),
     ...["auto","balanced","performance"].map(mode=>h(U.PanelSectionRow,{key:mode},h(U.ButtonItem,{disabled:busy,layout:"below",onClick:()=>apply(mode)},names[mode]))),
@@ -82,4 +82,5 @@ function Content(){
     h(U.PanelSectionRow,null,h(U.ButtonItem,{disabled:busy,layout:"below",onClick:()=>apply("custom")},tr("Apply custom curve","应用自定义曲线"))),
     (error||s.error)?h(U.PanelSectionRow,null,h("div",{style:{color:"#ffb4b4"}},error||s.error)):null);
 }
-export default ()=>({title:h("div",null,tr("OXP3 Fan","OXP3 风扇")),content:h(Content),icon:h("span",null,"✺"),onDismount(){}});
+export default ()=>({titleView:h("div",null,tr("Boiler Fan Control","Boiler 风扇控制")),content:h(Content),icon:h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false", style: { display: "block", flexShrink: 0 } },
+    h("path", { d: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM12 10c-2-3 0-5 2.5-4.5M14 12c3-2 5 0 4.5 2.5M12 14c2 3 0 5-2.5 4.5M10 12c-3 2-5 0-4.5-2.5" })),onDismount(){}});

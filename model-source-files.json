@@ -75,8 +75,8 @@
     },
     {
       "path": "brands/onexplayer/common/battery/power/battery-plugin-index.js",
-      "size": 14583,
-      "sha256": "f54f9ef815135872f3d360f32366cd52ca4644857b2397062421a653c9488cbf"
+      "size": 15027,
+      "sha256": "8fabe33d14e25cbd75eeb07977fcd94533cee95c34176674b7a302d2165976f0"
     },
     {
       "path": "brands/onexplayer/common/battery/power/battery-plugin-main.py",
@@ -345,18 +345,18 @@
     },
     {
       "path": "brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js",
-      "size": 24873,
-      "sha256": "2061e8a9dcfb74a4fe16fd9ad555e94aaf5cbf5028175adb78eb81652b6508b3"
+      "size": 25340,
+      "sha256": "f98d98117f852cb3e69d4c56e9e1983d8e583bd385c14f47893c56fde35e09d8"
     },
     {
       "path": "brands/onexplayer/oxp3/current/plugin-i18n/fan/index.js",
-      "size": 7475,
-      "sha256": "b1e611a11504f1146e00e7519c1ec8f2fc490230af82a7375c772347b580b71c"
+      "size": 7948,
+      "sha256": "c08a8930abaa680b973f3c1f0f94a9fd187a554d3fe96c34387f3e7c1a8b7c98"
     },
     {
       "path": "brands/onexplayer/oxp3/current/plugin-i18n/light/index.js",
-      "size": 15467,
-      "sha256": "b33b21b07047f280d2b13c6c7d9952f56d04ae3027e4c6ed3fd5f7521828c23e"
+      "size": 15796,
+      "sha256": "7a3b604e518a163508efa38451dd3b5784b8b2607a53668ded63a333ca5fe381"
     },
     {
       "path": "brands/onexplayer/oxp3/current/upstream-20261029/20-oxp3-speaker-resume.conf",
@@ -1817,6 +1817,11 @@
       "path": "records/migrations/bmi260-source-relocation-20261103.json",
       "size": 5237,
       "sha256": "460226bb632cac6dbd8849ac715bc6483da64de509fd72b606a6499c9c2b7b79"
+    },
+    {
+      "path": "records/migrations/boiler-decky-control-icons-20261121.md",
+      "size": 683,
+      "sha256": "b5225cf51c49615af2ac1b5cb2784a3ed06565d35e77cf0bcae791749b376f9d"
     },
     {
       "path": "records/migrations/branded-model-identity-20261104.md",
