@@ -344,21 +344,6 @@
       "sha256": "68d4eca256cfe27f13494089cb7957fca429e4739aaa0ad0953717c6e866b1a5"
     },
     {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js",
-      "size": 25340,
-      "sha256": "f98d98117f852cb3e69d4c56e9e1983d8e583bd385c14f47893c56fde35e09d8"
-    },
-    {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/fan/index.js",
-      "size": 7948,
-      "sha256": "c08a8930abaa680b973f3c1f0f94a9fd187a554d3fe96c34387f3e7c1a8b7c98"
-    },
-    {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/light/index.js",
-      "size": 15796,
-      "sha256": "7a3b604e518a163508efa38451dd3b5784b8b2607a53668ded63a333ca5fe381"
-    },
-    {
       "path": "brands/onexplayer/oxp3/current/upstream-20261029/20-oxp3-speaker-resume.conf",
       "size": 41,
       "sha256": "bb9d378a3b1b5fa783d668c982a6e94779a5a289170d4fa00531475302031601"
@@ -460,8 +445,8 @@
     },
     {
       "path": "brands/onexplayer/oxp3/manifest.json",
-      "size": 16206,
-      "sha256": "87ff5451054648e9aa7a866e70bd0d0698ca904a3143719a6d852b85c5f8608e"
+      "size": 16488,
+      "sha256": "d606394dd705e87d53f20a9178eeae138a03729ae05457f2f8e16b871316bea8"
     },
     {
       "path": "brands/onexplayer/oxp3/model.md",
@@ -800,8 +785,8 @@
     },
     {
       "path": "brands/onexplayer/x2-mini/manifest.json",
-      "size": 19671,
-      "sha256": "5083ed773935fa359be8fbaefc868788f6fcf9b33fe197f60c3075024825f89d"
+      "size": 19925,
+      "sha256": "72338d4b4d386982661c3c32cfb1fd1b3b897e829a788eae22533401213bfb16"
     },
     {
       "path": "brands/onexplayer/x2-mini/model.md",
@@ -932,6 +917,56 @@
       "path": "common/cpu/intel/microcode/source.toon",
       "size": 1280,
       "sha256": "b884f86cff6889a5553b84919dc3109d2a84955616565035d7d53bdcfc7cb62c"
+    },
+    {
+      "path": "common/decky/control-frontends/cpu/index.js",
+      "size": 25340,
+      "sha256": "f98d98117f852cb3e69d4c56e9e1983d8e583bd385c14f47893c56fde35e09d8"
+    },
+    {
+      "path": "common/decky/control-frontends/fan/index.js",
+      "size": 7948,
+      "sha256": "c08a8930abaa680b973f3c1f0f94a9fd187a554d3fe96c34387f3e7c1a8b7c98"
+    },
+    {
+      "path": "common/decky/control-frontends/light/index.js",
+      "size": 15796,
+      "sha256": "7a3b604e518a163508efa38451dd3b5784b8b2607a53668ded63a333ca5fe381"
+    },
+    {
+      "path": "common/decky/control-labels/README.md",
+      "size": 1261,
+      "sha256": "424e1f70b6718debdb242ab61cf48c49e51132d29aa7c1cf60b41d1d1f1871e4"
+    },
+    {
+      "path": "common/decky/control-labels/build.py",
+      "size": 6756,
+      "sha256": "da9d1eee3bb93fefa49dc720f9476a03f9a151c03f135b86358039b7aeae5e92"
+    },
+    {
+      "path": "common/decky/control-labels/check-output.py",
+      "size": 1907,
+      "sha256": "a5a0f4998a1900cdc815641c9091f8156aa515269a8f3a8b526de0969fa33342"
+    },
+    {
+      "path": "common/decky/control-labels/decky-3.3.1-source.patch",
+      "size": 4307,
+      "sha256": "b5bfac30ed70e2645b952cbf8d9384587366a37820df9d7e08fc3380852a2e76"
+    },
+    {
+      "path": "common/decky/control-labels/make-source-patch.py",
+      "size": 3416,
+      "sha256": "adf479f6807e4e88f704c8df4ba96396274d9ced8172089231e7863bab388d4e"
+    },
+    {
+      "path": "common/decky/control-labels/source-lock.json",
+      "size": 1156,
+      "sha256": "c61c130300d1324a0c9443df690c4e24cd6c47d13fcd259e0f57cabd118e84ff"
+    },
+    {
+      "path": "common/decky/control-labels/test_build.py",
+      "size": 2576,
+      "sha256": "280138f48efa0aafe5ed930226cb6eac9b2614baa485ef9398a138c5f6edc073"
     },
     {
       "path": "common/fingerprint/bridge/index.js",
@@ -1735,13 +1770,13 @@
     },
     {
       "path": "devices/onexplayer/oxp3.toon",
-      "size": 22795,
-      "sha256": "5bc841fa9b90db7793d0f8874c94cfa6430f824655c5dbdd14f0be2cd632a54f"
+      "size": 23033,
+      "sha256": "d3f033dd7d92617bfd702f33dd8b9c9d55fc1d5a4e469079394c4224f0522f55"
     },
     {
       "path": "devices/onexplayer/x2-mini.toon",
-      "size": 19962,
-      "sha256": "1120356779b81ada610f0b710d425882bce078d01ee5bf5e053a7ff006aa5b14"
+      "size": 20172,
+      "sha256": "ce41f1153281561c0c2f1a39005f0e226aa6ce7358d692d9df0d1161a41ce06f"
     },
     {
       "path": "docs/ADAPTATIONS.md",
@@ -2134,6 +2169,11 @@
       "sha256": "50737e663a2dea8c21be720ae85f781970823da923aa5e0c9ee0b336805a79a6"
     },
     {
+      "path": "scripts/build-decky-control-model.py",
+      "size": 10352,
+      "sha256": "7a9007b5fa32329023d33fd44f542799687c8edc1e76e54d48eab89ad0a519c0"
+    },
+    {
       "path": "scripts/build-fingerprint-overlay.py",
       "size": 24431,
       "sha256": "5548bc502c1f58a51066bbff6f4e42d7038962c8ecd0ededaf0acd985b1ce457"
@@ -2150,8 +2190,8 @@
     },
     {
       "path": "scripts/build-localized-model.py",
-      "size": 12102,
-      "sha256": "7e4dcf836047084df4bb8d2aabcfaafaa709f6f866b529c57c7d2662bd5cd550"
+      "size": 12066,
+      "sha256": "de029d41b494f3fb0cb69cbc31f9bb435534975ddf5263ca9e015ef53544d869"
     },
     {
       "path": "scripts/build-s4-split-model.py",
@@ -2205,8 +2245,8 @@
     },
     {
       "path": "scripts/refresh-decky-locales.py",
-      "size": 1772,
-      "sha256": "0468b2645ee6815044f8ff13942754837ac169d392789e158e667c97ce93553b"
+      "size": 1736,
+      "sha256": "c7b13fdee0d662df95caa4559dd665cc639803dc45fe79af23a397562788956b"
     },
     {
       "path": "scripts/refresh-model-source-inventory.py",

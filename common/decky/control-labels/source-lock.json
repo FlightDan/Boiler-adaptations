@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "BoilerDeckyPresentationDerivative",
+  "version": "3.3.1-boiler-controls.1",
+  "license": "GPL-2.0",
+  "upstream": {
+    "size": 35277600,
+    "sha256": "7bb73b0502c49e7194f34f9ce4ddb6777764e9277d7a5e54665f66460d50c315"
+  },
+  "upstream_source": {
+    "source": "source-v3.3.1.zip",
+    "size": 451142,
+    "sha256": "a2a1d3032f014316d4e3f5468fa51dd34b791b8301c8dbbc906a64596e51877e"
+  },
+  "output": {
+    "size": 35277744,
+    "sha256": "261798b1a20465168a716938370b8af9b684079dfab9e8d0e4f94bd94e253f48"
+  },
+  "corresponding_source": [
+    {
+      "source": "build.py",
+      "size": 6756,
+      "sha256": "da9d1eee3bb93fefa49dc720f9476a03f9a151c03f135b86358039b7aeae5e92"
+    },
+    {
+      "source": "decky-3.3.1-source.patch",
+      "size": 4307,
+      "sha256": "b5bfac30ed70e2645b952cbf8d9384587366a37820df9d7e08fc3380852a2e76"
+    },
+    {
+      "source": "README.md",
+      "size": 1261,
+      "sha256": "424e1f70b6718debdb242ab61cf48c49e51132d29aa7c1cf60b41d1d1f1871e4"
+    }
+  ],
+  "build": {
+    "platform": "linux-x86_64",
+    "python": "3.12.3",
+    "zlib": "1.3",
+    "objcopy": "GNU binutils 2.42"
+  }
+}

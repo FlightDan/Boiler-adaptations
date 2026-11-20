@@ -316,7 +316,7 @@
     },
     {
       "id": "oxp3-fan",
-      "name": "OXP3 风扇 · 自动与曲线",
+      "name": "Boiler Fan Control · 自动与曲线",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -326,14 +326,15 @@
       "sources": [
         "brands/onexplayer/x2-mini/scripts/integration.py",
         "brands/onexplayer/x2-mini/current/fan/fan.py",
-        "brands/onexplayer/x2-mini/current/fan/main.py"
+        "brands/onexplayer/x2-mini/current/fan/main.py",
+        "common/decky/control-frontends/fan/index.js"
       ],
       "status": "model_implementation_unverified",
       "notes": "风扇转速不可用时保留温度显示；实际硬件控制和恢复待验收。"
     },
     {
       "id": "oxp3-cpu",
-      "name": "OXP3 CPU · EPP 与分组限频",
+      "name": "Boiler CPU Control · EPP 与分组限频",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -341,7 +342,8 @@
       ],
       "sources": [
         "brands/onexplayer/oxp3/scripts/controls/cpu/cpu_control.py",
-        "brands/onexplayer/oxp3/scripts/controls/cpu/power_control.py"
+        "brands/onexplayer/oxp3/scripts/controls/cpu/power_control.py",
+        "common/decky/control-frontends/cpu/index.js"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
@@ -362,7 +364,7 @@
     },
     {
       "id": "charging",
-      "name": "X2 Mini Battery · 电池遥测",
+      "name": "Boiler Battery Control · 电量与充电",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -403,7 +405,7 @@
     },
     {
       "id": "oxp3-light",
-      "name": "OXP3 Light · 三分区灯光控制",
+      "name": "Boiler Lighting Control · 分区灯光",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -411,7 +413,8 @@
       ],
       "sources": [
         "brands/onexplayer/oxp3/scripts/light/main.py",
-        "brands/onexplayer/oxp3/scripts/light/light_control.py"
+        "brands/onexplayer/oxp3/scripts/light/light_control.py",
+        "common/decky/control-frontends/light/index.js"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
@@ -451,7 +454,8 @@
       "dependencies": [],
       "sources": [
         "brands/onexplayer/oxp3/scripts/plugin_installer.py",
-        "brands/onexplayer/oxp3/scripts/decky_order.py"
+        "brands/onexplayer/oxp3/scripts/decky_order.py",
+        "common/decky/control-labels/source-lock.json"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"

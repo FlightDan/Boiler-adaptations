@@ -23,10 +23,10 @@ FRONTENDS = {
                     'common/fingerprint/bridge/index.js'),
     'battery': ('brands/onexplayer/common/plugin-i18n/battery/index.js', 'current-source-lock.json',
                 'brands/onexplayer/common/battery/battery-plugin-index.js'),
-    'cpu': ('brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js', 'source-lock.json',
+    'cpu': ('common/decky/control-frontends/cpu/index.js', 'source-lock.json',
             'brands/onexplayer/oxp3/scripts/controls/cpu/cpu-plugin-index.js'),
-    'fan': ('brands/onexplayer/oxp3/current/plugin-i18n/fan/index.js', None, None),
-    'light': ('brands/onexplayer/oxp3/current/plugin-i18n/light/index.js', 'source-lock.json',
+    'fan': ('common/decky/control-frontends/fan/index.js', None, None),
+    'light': ('common/decky/control-frontends/light/index.js', 'source-lock.json',
               'brands/onexplayer/oxp3/scripts/light/dist/index.js'),
     'opti': ('common/plugin-i18n/opti2xmx/index.js', None, None),
 }

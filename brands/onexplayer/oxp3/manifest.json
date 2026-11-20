@@ -305,7 +305,7 @@
     },
     {
       "id": "oxp3-fan",
-      "name": "OXP3 风扇 · 自动与曲线",
+      "name": "Boiler Fan Control · 自动与曲线",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -313,14 +313,15 @@
         "decky"
       ],
       "sources": [
-        "brands/onexplayer/oxp3/scripts/integration.py"
+        "brands/onexplayer/oxp3/scripts/integration.py",
+        "common/decky/control-frontends/fan/index.js"
       ],
       "status": "source_reference_only",
-      "notes": "OXP3 专用风扇界面与曲线；另需原公开插件载荷。"
+      "notes": "共用风扇界面通过本机后端读取转速和温度，并按驱动能力提供曲线控制。"
     },
     {
       "id": "oxp3-cpu",
-      "name": "OXP3 CPU · EPP 与分组限频",
+      "name": "Boiler CPU Control · EPP 与分组限频",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -328,7 +329,8 @@
       ],
       "sources": [
         "brands/onexplayer/oxp3/scripts/controls/cpu/cpu_control.py",
-        "brands/onexplayer/oxp3/scripts/controls/cpu/power_control.py"
+        "brands/onexplayer/oxp3/scripts/controls/cpu/power_control.py",
+        "common/decky/control-frontends/cpu/index.js"
       ],
       "status": "source_reference_only",
       "notes": "仅保留公开常规控制；未纳入工作区新动态功耗研究。"
@@ -349,7 +351,7 @@
     },
     {
       "id": "charging",
-      "name": "OXP3 Battery · 充电上限与模式",
+      "name": "Boiler Battery Control · 电量与充电",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -388,7 +390,7 @@
     },
     {
       "id": "oxp3-light",
-      "name": "OXP3 Light · 三分区灯光控制",
+      "name": "Boiler Lighting Control · 分区灯光",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -396,7 +398,8 @@
       ],
       "sources": [
         "brands/onexplayer/oxp3/scripts/light/main.py",
-        "brands/onexplayer/oxp3/scripts/light/light_control.py"
+        "brands/onexplayer/oxp3/scripts/light/light_control.py",
+        "common/decky/control-frontends/light/index.js"
       ],
       "status": "source_reference_only",
       "notes": "核对现有 HID 报文格式；保留上游许可证和恢复行为。"
@@ -436,7 +439,8 @@
       "dependencies": [],
       "sources": [
         "brands/onexplayer/oxp3/scripts/plugin_installer.py",
-        "brands/onexplayer/oxp3/scripts/decky_order.py"
+        "brands/onexplayer/oxp3/scripts/decky_order.py",
+        "common/decky/control-labels/source-lock.json"
       ],
       "status": "source_reference_only",
       "notes": "使用 Boiler 通用部署入口；依赖插件选中时一起选择。"
