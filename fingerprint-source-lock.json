@@ -19,21 +19,6 @@
       "sha256": "72f6699907d549caa7123a3dff5954f62a048a9ce0b522588392841e2620c5b6"
     },
     {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/50-boiler-fte3600.conf",
-      "size": 68,
-      "sha256": "f60df742bc433749ce400834fcbba670b99a25ef37de5091de8cea9ce6af5532"
-    },
-    {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/boiler-fte3600.service",
-      "size": 204,
-      "sha256": "aa8b7940fd0ebda217163d23c1e1d7606381c08ed2883cfa61781d5b7c1a7057"
-    },
-    {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/load.sh",
-      "size": 2192,
-      "sha256": "f9a79c68f7feb5d1f0f7d884eb2ff4215ed11280eb251ddc9f9819412593f5a4"
-    },
-    {
       "path": "common/fingerprint/bridge/index.js",
       "size": 22838,
       "sha256": "d4f8fd00deebdf06ffd958be8d42272329409e861bb4fe711bbd2e886e8fb227"
@@ -82,6 +67,21 @@
       "path": "common/fingerprint/kde/gamescope-auth/source-lock.json",
       "size": 1354,
       "sha256": "f0460b95f1f1ff6b94b058340775d370919d9e9cbf45789e6d0e38521c600093"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/50-boiler-fte3600.conf",
+      "size": 68,
+      "sha256": "f60df742bc433749ce400834fcbba670b99a25ef37de5091de8cea9ce6af5532"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/boiler-fte3600.service",
+      "size": 204,
+      "sha256": "aa8b7940fd0ebda217163d23c1e1d7606381c08ed2883cfa61781d5b7c1a7057"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/load.sh",
+      "size": 2192,
+      "sha256": "f9a79c68f7feb5d1f0f7d884eb2ff4215ed11280eb251ddc9f9819412593f5a4"
     },
     {
       "path": "common/fingerprint/runtime-profile/COPYING",

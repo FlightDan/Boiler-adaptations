@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-FTE=ROOT/'brands/onexplayer/x2-mini/current/fingerprint/fte3600'
+FTE=ROOT/'common/fingerprint/model/FTE3600'
 
 @unittest.skipUnless(os.name == 'posix', 'requires POSIX shell and symlinks')
 class HelperTests(unittest.TestCase):

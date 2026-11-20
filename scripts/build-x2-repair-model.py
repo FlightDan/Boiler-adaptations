@@ -12,7 +12,7 @@ import sys
 spec = importlib.util.spec_from_file_location('x2_builder', Path(__file__).with_name('build-x2-complete.py'))
 b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
 BASE = 'f8008b6cf7d557f2348c896cf8d7f6114e1f6f72fde72b7c7ccf46307a00cdaa'
-VERSION = '2026.11.20.10-localtest.x2-repair'
+VERSION = '2026.11.21.12-localtest.x2-repair'
 MODULE_LOCK = 'brands/onexplayer/x2-mini/current/fan/module-lock.json'
 PREFIX = 'payload/legacy/integration/'
 SOURCES = {
