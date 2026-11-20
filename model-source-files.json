@@ -2345,8 +2345,8 @@
     },
     {
       "path": "scripts/refresh-opti-model.py",
-      "size": 9948,
-      "sha256": "3c80982758b011f45e4aac2a2279ef96cd78466008a90ec92535f2e482b9e25d"
+      "size": 11089,
+      "sha256": "e5db60e2c856c29fc2a91da53b5c3efee0e513bf3bb5e19416a6c4b793532e3f"
     },
     {
       "path": "scripts/refresh-s4-release.py",

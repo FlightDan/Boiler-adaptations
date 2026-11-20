@@ -129,6 +129,22 @@ def build(project, base, anchor, plugin_zip, runtime_tar, output, version):
     if not capability["available"] or set(capability["targets"]) != by_target.keys():
         raise ValueError("Unexpected Opti selection or ownership metadata")
     capability["payload_version"] = plugin["version"]
+    catalog_path = BASE + "components/catalog.json"
+    catalog = json.loads(confined(base, catalog_path).read_bytes())
+    catalog_entry = next(item for item in catalog["components"] if item["id"] == "opti2xmx")
+    _, separator, label = catalog_entry["name"].partition(" XMX")
+    if not separator:
+        raise ValueError("Unexpected Opti catalog label")
+    catalog_entry.update(name=f"Opti2XMX {plugin['version']} · XMX{label}", version=plugin["version"],
+                         default=row["default"])
+    replacements[catalog_path] = encoded(catalog)
+    update = next(item for item in manifest["payload_updates"] if item["kind"] == "local-test-opti-offline-v1")
+    if update["file_count"] != len(by_target) or update["contains_game_state"] is not False:
+        raise ValueError("Unexpected Opti payload update metadata")
+    update["plugin"] = dict(version=plugin["version"], filename=plugin["name"], size_bytes=plugin["size"],
+                            sha256=plugin["sha256"],
+                            url="https://github.com/FlightDan/Opti2XMX/tree/" + lock["source_commit"])
+    update["retained_runtime"] = descriptor
     manifest["version"] = version
     manifest["source"]["opti_model_refresh"] = {
         "base_manifest_sha256": anchor,
