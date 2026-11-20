@@ -1,0 +1,104 @@
+--- a/frontend/src/components/PluginView.tsx
++++ b/frontend/src/components/PluginView.tsx
+@@ -3,6 +3,7 @@
+ import { useTranslation } from 'react-i18next';
+ import { FaBan, FaEyeSlash } from 'react-icons/fa';
+ 
++import { boilerDisplayName } from '../utils/boilerDisplayName';
+ import { useDeckyState } from './DeckyState';
+ import NotificationBadge from './NotificationBadge';
+ import { useQuickAccessVisible } from './QuickAccessVisibleState';
+@@ -62,7 +63,7 @@
+               <ButtonItem layout="below" onClick={() => setActivePlugin(name)}>
+                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                   {icon}
+-                  <div>{name}</div>
++                  <div>{boilerDisplayName(name)}</div>
+                   <NotificationBadge show={updates?.has(name)} style={{ top: '-5px', right: '-5px' }} />
+                 </div>
+               </ButtonItem>
+--- a/frontend/src/components/TitleView.tsx
++++ b/frontend/src/components/TitleView.tsx
+@@ -4,6 +4,7 @@
+ import { BsGearFill } from 'react-icons/bs';
+ import { FaArrowLeft, FaStore } from 'react-icons/fa';
+ 
++import { boilerDisplayName } from '../utils/boilerDisplayName';
+ import { useDeckyState } from './DeckyState';
+ 
+ const titleStyles: CSSProperties = {
+@@ -57,7 +58,7 @@
+       >
+         <FaArrowLeft style={{ marginTop: '-4px', display: 'block' }} />
+       </DialogButton>
+-      {activePlugin?.titleView || <div style={{ flex: 0.9 }}>{activePlugin.name}</div>}
++      {activePlugin?.titleView || <div style={{ flex: 0.9 }}>{boilerDisplayName(activePlugin.name)}</div>}
+     </Focusable>
+   );
+ };
+--- a/frontend/src/components/settings/pages/plugin_list/PluginListLabel.tsx
++++ b/frontend/src/components/settings/pages/plugin_list/PluginListLabel.tsx
+@@ -1,6 +1,8 @@
+ import { FC } from 'react';
+ import { useTranslation } from 'react-i18next';
+ import { FaBan, FaEyeSlash, FaLock } from 'react-icons/fa';
++
++import { boilerDisplayName } from '../../../../utils/boilerDisplayName';
+ 
+ interface PluginListLabelProps {
+   frozen: boolean;
+@@ -15,7 +17,7 @@
+   return (
+     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+       <div>
+-        {name}
++        {boilerDisplayName(name)}
+         {version && (
+           <>
+             {' - '}
+--- a/frontend/src/components/settings/pages/plugin_list/index.tsx
++++ b/frontend/src/components/settings/pages/plugin_list/index.tsx
+@@ -23,6 +23,7 @@
+   requestPluginInstall,
+ } from '../../../../store';
+ import { useSetting } from '../../../../utils/hooks/useSetting';
++import { boilerDisplayName } from '../../../../utils/boilerDisplayName';
+ import { getPluginDisplayName } from '../../../../utils/pluginHelpers';
+ import { useDeckyState } from '../../../DeckyState';
+ import PluginListLabel from './PluginListLabel';
+@@ -81,9 +82,9 @@
+           onSelected={() =>
+             DeckyPluginLoader.uninstallPlugin(
+               name,
+-              t('PluginLoader.plugin_uninstall.title', { name }),
++              t('PluginLoader.plugin_uninstall.title', { name: boilerDisplayName(name) }),
+               t('PluginLoader.plugin_uninstall.button'),
+-              t('PluginLoader.plugin_uninstall.desc', { name }),
++              t('PluginLoader.plugin_uninstall.desc', { name: boilerDisplayName(name) }),
+             )
+           }
+         >
+@@ -96,9 +97,9 @@
+             onSelected={() =>
+               DeckyPluginLoader.disablePlugin(
+                 name,
+-                t('PluginLoader.plugin_disable.title', { name }),
++                t('PluginLoader.plugin_disable.title', { name: boilerDisplayName(name) }),
+                 t('PluginLoader.plugin_disable.button'),
+-                t('PluginLoader.plugin_disable.desc', { name }),
++                t('PluginLoader.plugin_disable.desc', { name: boilerDisplayName(name) }),
+               )
+             }
+           >
+--- /dev/null
++++ b/frontend/src/utils/boilerDisplayName.ts
+@@ -0,0 +1,9 @@
++export const boilerDisplayName = (name: string): string => {
++  switch (name) {
++    case 'OXP3 CPU': return 'Boiler CPU Control';
++    case 'OXP3 Fan': return 'Boiler Fan Control';
++    case 'OXP3 Battery': return 'Boiler Battery Control';
++    case 'OXP3 Light': return 'Boiler Lighting Control';
++    default: return name;
++  }
++};

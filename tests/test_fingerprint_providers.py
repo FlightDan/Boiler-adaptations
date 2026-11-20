@@ -14,12 +14,12 @@ def load_module(name, path):
     return module
 
 
-identity = load_module('fingerprint_provider_identity', ROOT / 'common/fingerprint/providers/identity.py')
+identity = load_module('fingerprint_provider_identity', ROOT / 'common/fingerprint/model/identity.py')
 common = load_module('fingerprint_provider_toon', ROOT / 'scripts/common-device-sources.py')
 
 
 def provider(name):
-    return common.load('common/fingerprint/providers/' + name + '/source.toon')
+    return common.load('common/fingerprint/model/' + name + '/source.toon')
 
 
 def observation(device, hid, bus='spi'):
@@ -28,8 +28,8 @@ def observation(device, hid, bus='spi'):
 
 class FingerprintProviderSourceTests(unittest.TestCase):
     def setUp(self):
-        self.bf = provider('bf63112')
-        self.fte = provider('fte3600')
+        self.bf = provider('BF63112')
+        self.fte = provider('FTE3600')
         self.providers = [self.bf, self.fte]
 
     def test_sensor_hid_not_model_selects_the_candidate(self):
@@ -76,13 +76,13 @@ class FingerprintProviderSourceTests(unittest.TestCase):
                 identity.candidates([self.bf, other], [observation('s1', 'BF63112')])
 
     def test_models_reference_only_applicable_provider_sources(self):
-        source = 'common/fingerprint/providers/'
-        for model, expected in [('oxp3', {'bf63112'}), ('x2-mini', {'bf63112', 'fte3600'})]:
+        source = 'common/fingerprint/model/'
+        for model, expected in [('oxp3', {'BF63112'}), ('x2-mini', {'BF63112', 'FTE3600'})]:
             record = common.load('devices/onexplayer/' + model + '.toon')
             component = next(c for c in record['components'] if c['id'] == 'fingerprint-unlock')
             paths = set(component['sources'])
             self.assertIn(source + 'identity.py', paths)
-            self.assertEqual({name for name in ('bf63112', 'fte3600')
+            self.assertEqual({name for name in ('BF63112', 'FTE3600')
                               if source + name + '/source.toon' in paths}, expected)
             self.assertEqual(component['status'], 'external_locked_runtime')
             self.assertTrue(component['default'])

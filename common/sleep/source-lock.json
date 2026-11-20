@@ -4,12 +4,12 @@
   "source": {
     "name": "Boiler S2-S4 switcher",
     "repository": "FlightDan/SteamOS-S2-S4-switcher",
-    "commit": "edfa430cbed63f95719e6f99ef5b67559f737f3c"
+    "commit": "2c08e594e2b16782b6976a46a53d5747e1c93464"
   },
   "archive": {
-    "path": "Boiler-S2S4-Switcher-0.1.6.zip",
-    "size": 36564,
-    "sha256": "378521d3ba63ea7beac6462d49e73c9698d02577786c0c4b9d1f8f38cd0afc77"
+    "path": "Boiler-S2S4-Switcher-0.1.7.zip",
+    "size": 40607,
+    "sha256": "7745ced401512ccbed677d15d6d0779fd0da88461d9a6792be1afae0a7624cd6"
   },
   "files": [
     {
@@ -25,7 +25,7 @@
     {
       "path": "common/sleep/runtime/package.json",
       "size": 59,
-      "sha256": "a53306fcee5238827678cc3fa593cc39750e3aee2e717503f25fe60a78899cd7"
+      "sha256": "59c68409c0cf5d1d7d0dc4a8e44e8054b073935a75acdc3d6bce1a768d25c0bb"
     },
     {
       "path": "common/sleep/runtime/plugin.json",

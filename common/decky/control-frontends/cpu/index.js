@@ -51,7 +51,7 @@ function pluginTranslation(catalog) {
 }
 // END BOILER PLUGIN LOCALE
 const tr = pluginTranslation({
-  "OXP3 CPU": { ja: "OXP3 CPU 設定", ko: "OXP3 CPU 설정", de: "OXP3-CPU", fr: "Processeur OXP3", es: "Procesador OXP3", "zh-TW": "OXP3 處理器" },
+  "Boiler CPU Control": { ja: "Boiler CPU 設定", ko: "Boiler CPU 설정", de: "Boiler CPU-Steuerung", fr: "Réglages du processeur Boiler", es: "Control de CPU de Boiler", "zh-TW": "Boiler 處理器控制" },
   "Apply CPU settings": {
     "ja": "CPU 設定を適用",
     "ko": "CPU 설정 적용",
@@ -483,4 +483,5 @@ function Content(){
     h(U.PanelSection,{title:tr("Intel IBC automatic power allocation","Intel IBC 自动功率分配")},
       row(h("div",null,data?.ibc.enabled===true?tr("IBC enabled","IBC 已启用"):data?.ibc.enabled===false?tr("IBC disabled","IBC 未启用"):tr("Reading IBC status…","IBC 状态读取中")),"ibc")));
 }
-export default()=>({title:h("div",null,tr("OXP3 CPU","OXP3 处理器")),content:h(Content),icon:h("span",null,"▦"),onDismount(){}});
+export default()=>({titleView:h("div",null,tr("Boiler CPU Control","Boiler 处理器控制")),content:h(Content),icon:h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false", style: { display: "block", flexShrink: 0 } },
+    h("path", { d: "M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" })),onDismount(){}});

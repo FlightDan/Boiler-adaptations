@@ -13,5 +13,5 @@ upstream:
   kernel_glue_license: GPL-2.0-only
 lifecycle:
   status: source_reference_only
-  limitation: Source reference only; no locked installable driver, native runtime, kernel module or maintenance payload is supplied by this record.
+  limitation: Sensor identification and provenance only. Compatible machine TOONs select the separately locked FTE3600 kernel glue and shared native runtime.
   board_configuration: ACPI GPIO and interrupt resources require independent validation; the ACPI HID alone does not establish the sensor chip variant.

@@ -6,9 +6,9 @@ from pathlib import Path
 HELPER = 'common/plugin-i18n/decky-locale.mjs'
 PLUGINS = (
     'brands/onexplayer/common/plugin-i18n/battery/index.js',
-    'brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js',
-    'brands/onexplayer/oxp3/current/plugin-i18n/fan/index.js',
-    'brands/onexplayer/oxp3/current/plugin-i18n/light/index.js',
+    'common/decky/control-frontends/cpu/index.js',
+    'common/decky/control-frontends/fan/index.js',
+    'common/decky/control-frontends/light/index.js',
     'common/plugin-i18n/fingerprint/index.js',
 )
 START = b'// BEGIN BOILER PLUGIN LOCALE'

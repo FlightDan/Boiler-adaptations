@@ -77,16 +77,20 @@ def resolve_release():
         raise ValueError('Invalid GitHub commit')
     return tag, ref['sha'], asset
 
-def checked_archive(data, asset, binary, checkout, commit):
+def checked_archive(data, asset, binary, checkout, commit, tag='v0.1.6'):
     if len(data) != asset['size'] or 'sha256:' + digest(data) != asset['digest']:
         raise ValueError('Release archive size or SHA-256 mismatch')
+    members = MEMBERS if version(tag) < (0, 1, 7) else (*MEMBERS, 'install.sh')
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         infos = archive.infolist()
-        expected = {PREFIX + x for x in MEMBERS}
-        if len(infos) != len(expected) or {x.filename for x in infos} != expected or any(x.is_dir() for x in infos):
+        expected = {PREFIX + x for x in members}
+        directories = {PREFIX, PREFIX + 'dist/'} if version(tag) >= (0, 1, 7) else set()
+        if (len(infos) != len(expected) + len(directories)
+                or {x.filename for x in infos if x.is_dir()} != directories
+                or {x.filename for x in infos if not x.is_dir()} != expected):
             raise ValueError('Unexpected, missing or duplicate ZIP member')
         result = {}
-        for member in MEMBERS:
+        for member in members:
             content = archive.read(PREFIX + member)
             if content != git(binary, checkout, 'show', commit + ':' + member):
                 raise ValueError('ZIP differs from tagged Git source: ' + member)
@@ -127,7 +131,7 @@ def refresh(root, binary, checkout):
         ('common/sleep/runtime/' + name, target, 420) for name, target in zip(RUNTIME, TARGETS)]:
         raise ValueError('Existing install mapping differs from the audited seven targets')
     archive = fetch(asset['browser_download_url'])
-    members = checked_archive(archive, asset, binary, checkout, commit)
+    members = checked_archive(archive, asset, binary, checkout, commit, tag)
     package = json.loads(members['package.json'])
     if package.get('name') != 'boiler-sleep' or package.get('version') != tag[1:]:
         raise ValueError('Decky package identity differs from the release tag')

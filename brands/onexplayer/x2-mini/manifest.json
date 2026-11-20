@@ -25,18 +25,18 @@
         "common/fingerprint/runtime-profile/profile.json",
         "common/fingerprint/runtime-profile/boiler-fprintd.service",
         "common/fingerprint/runtime-profile/net.reactivated.Fprint.service",
-        "common/fingerprint/providers/identity.py",
-        "common/fingerprint/providers/bf63112/source.toon",
-        "common/fingerprint/providers/fte3600/source.toon",
+        "common/fingerprint/model/identity.py",
+        "common/fingerprint/model/BF63112/source.toon",
+        "common/fingerprint/model/FTE3600/source.toon",
         "brands/onexplayer/x2-mini/current/fingerprint/69-boiler-x2-fingerprint.rules",
         "common/fingerprint/kde/install-kde-pam.py",
         "common/fingerprint/kde/README.md",
         "common/fingerprint/kde/pam-module.toon",
         "common/fingerprint/kde/pam-module-lock.json",
-        "brands/onexplayer/x2-mini/current/fingerprint/fte3600/boiler-fte3600.service",
-        "brands/onexplayer/x2-mini/current/fingerprint/fte3600/50-boiler-fte3600.conf",
-        "brands/onexplayer/x2-mini/current/fingerprint/fte3600/load.sh",
-        "brands/onexplayer/x2-mini/current/fingerprint/fte3600/module-lock.json",
+        "common/fingerprint/model/FTE3600/boiler-fte3600.service",
+        "common/fingerprint/model/FTE3600/50-boiler-fte3600.conf",
+        "common/fingerprint/model/FTE3600/load.sh",
+        "common/fingerprint/model/FTE3600/module-lock.json",
         "common/fingerprint/bridge/index.js",
         "common/fingerprint/bridge/package.json",
         "common/fingerprint/bridge/plugin.json",
@@ -48,7 +48,14 @@
         "common/fingerprint/kde/gamescope-auth/gamescope-auth.patch",
         "common/fingerprint/kde/gamescope-auth/BUILD.md",
         "common/fingerprint/kde/gamescope-auth/polkit-kde-agent-1-v6.7.3-source.tar.gz",
-        "common/fingerprint/kde/gamescope-auth/source-lock.json"
+        "common/fingerprint/kde/gamescope-auth/source-lock.json",
+        "common/fingerprint/enrollment/source-lock.json",
+        "common/fingerprint/enrollment/main.py",
+        "common/fingerprint/enrollment/index.js",
+        "common/fingerprint/model/FTE3600/enrollment/source-lock.json",
+        "common/fingerprint/model/FTE3600/enrollment/ft9365-release.patch",
+        "common/fingerprint/model/FTE3600/enrollment/build-dual-inner.sh",
+        "common/fingerprint/model/FTE3600/enrollment/build-dual-retry.sh"
       ],
       "status": "external_locked_runtime",
       "notes": "Decky 0.1.11 enrolls through KDE and provides the locked Gamescope keyboard agent. The fprintd runtime keeps FTE3600 rules. Keep the Steam PIN fallback."
@@ -99,7 +106,9 @@
       "dependencies": [
         "decky"
       ],
-      "sources": [],
+      "sources": [
+        "common/graphics/intel/opti2xmx/local-candidate-lock.json"
+      ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
     },
@@ -307,14 +316,17 @@
       "default": false,
       "dependencies": [],
       "sources": [
-        "brands/onexplayer/x2-mini/scripts/integration.py"
+        "brands/onexplayer/x2-mini/scripts/integration.py",
+        "brands/onexplayer/x2-mini/current/fan/module-lock.json",
+        "brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch",
+        "licenses/GPL-2.0.txt"
       ],
-      "status": "shared_oxp3_implementation",
-      "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
+      "status": "external_locked_runtime",
+      "notes": "X2 专用模块按明确锁定输入提供；内核及硬件验收待完成。"
     },
     {
       "id": "oxp3-fan",
-      "name": "OXP3 风扇 · 自动与曲线",
+      "name": "Boiler Fan Control · 自动与曲线",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -322,14 +334,17 @@
         "decky"
       ],
       "sources": [
-        "brands/onexplayer/x2-mini/scripts/integration.py"
+        "brands/onexplayer/x2-mini/scripts/integration.py",
+        "brands/onexplayer/x2-mini/current/fan/fan.py",
+        "brands/onexplayer/x2-mini/current/fan/main.py",
+        "common/decky/control-frontends/fan/index.js"
       ],
-      "status": "shared_oxp3_implementation",
-      "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
+      "status": "model_implementation_unverified",
+      "notes": "风扇转速不可用时保留温度显示；实际硬件控制和恢复待验收。"
     },
     {
       "id": "oxp3-cpu",
-      "name": "OXP3 CPU · EPP 与分组限频",
+      "name": "Boiler CPU Control · EPP 与分组限频",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -339,7 +354,7 @@
         "brands/onexplayer/oxp3/scripts/controls/cpu/cpu_control.py",
         "brands/onexplayer/oxp3/scripts/controls/cpu/power_control.py",
         "brands/onexplayer/common/tdp_sources.py",
-        "brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js"
+        "common/decky/control-frontends/cpu/index.js"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
@@ -360,7 +375,7 @@
     },
     {
       "id": "charging",
-      "name": "X2 Mini Battery · 电池遥测",
+      "name": "Boiler Battery Control · 电量与充电",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -371,7 +386,8 @@
         "brands/onexplayer/common/battery/power/battery-plugin-main.py",
         "brands/onexplayer/common/battery/power/battery-plugin-index.js",
         "brands/onexplayer/x2-mini/current/power/battery_control.py",
-        "brands/onexplayer/x2-mini/current/battery-compat.service"
+        "brands/onexplayer/x2-mini/current/battery-compat.service",
+        "brands/onexplayer/common/battery/battery_control.py"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "电量遥测与机型适用的充电控制；S4 由独立插件管理。"
@@ -400,7 +416,7 @@
     },
     {
       "id": "oxp3-light",
-      "name": "OXP3 Light · 三分区灯光控制",
+      "name": "Boiler Lighting Control · 分区灯光",
       "recommendation": "optional",
       "default": false,
       "dependencies": [
@@ -408,7 +424,8 @@
       ],
       "sources": [
         "brands/onexplayer/oxp3/scripts/light/main.py",
-        "brands/onexplayer/oxp3/scripts/light/light_control.py"
+        "brands/onexplayer/oxp3/scripts/light/light_control.py",
+        "common/decky/control-frontends/light/index.js"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"
@@ -448,7 +465,8 @@
       "dependencies": [],
       "sources": [
         "brands/onexplayer/oxp3/scripts/plugin_installer.py",
-        "brands/onexplayer/oxp3/scripts/decky_order.py"
+        "brands/onexplayer/oxp3/scripts/decky_order.py",
+        "common/decky/control-labels/source-lock.json"
       ],
       "status": "shared_oxp3_implementation",
       "notes": "完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。"

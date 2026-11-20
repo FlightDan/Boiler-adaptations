@@ -49,7 +49,7 @@ function pluginTranslation(catalog) {
 }
 // END BOILER PLUGIN LOCALE
 const tr = pluginTranslation({
-  "OXP3 Battery": { ja: "OXP3 バッテリー", ko: "OXP3 배터리", de: "OXP3-Akku", fr: "Batterie OXP3", es: "Batería OXP3", "zh-TW": "OXP3 電池" },
+  "Boiler Battery Control": { ja: "Boiler バッテリー制御", ko: "Boiler 배터리 제어", de: "Boiler Akkusteuerung", fr: "Réglages de la batterie Boiler", es: "Control de batería de Boiler", "zh-TW": "Boiler 電池控制" },
   "Allow charging up to the limit above.": {
     "ja": "上記の上限まで充電します。",
     "ko": "위 제한까지 충전합니다.",
@@ -333,4 +333,5 @@ function Content() {
     error || pollError ? h(U.PanelSection, null,
       row(h("div", { style: { color: "#ffb4b4" } }, error || pollError), "error")) : null);
 }
-export default () => ({ title: h("div", null, tr("OXP3 Battery", "OXP3 电池")), content: h(Content), icon: h("span", null, "▰"), onDismount() {} });
+export default () => ({ titleView: h("div", null, tr("Boiler Battery Control", "Boiler 电池控制")), content: h(Content), icon: h("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false", style: { display: "block", flexShrink: 0 } },
+    h("path", { d: "M4 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm18 4v4M7 12h8m-4-4v8" })), onDismount() {} });

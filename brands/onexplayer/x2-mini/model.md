@@ -29,13 +29,13 @@
 | manager | SteamOS Manager 状态与错误修复 | 推荐 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
 | native-tdp | 原生 TDP · PL1 8–40 W | 条件适用 | 新版机型包在匹配机型上提供 PL1 8–40 W，SteamOS 与 Decky 共用同一范围；依赖：manager |
 | overlay | CPU/GPU/APU 功耗与 PVRAM 叠加层 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
-| fan-driver | OXP3 风扇与充电接口驱动 | 条件适用 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
-| oxp3-fan | OXP3 风扇 · 自动与曲线 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：fan-driver、decky |
-| oxp3-cpu | OXP3 CPU · EPP 与分组限频 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
+| fan-driver | OXP3 风扇与充电接口驱动 | 条件适用 | X2 专用模块按明确锁定输入提供；内核及硬件验收待完成。 |
+| oxp3-fan | Boiler Fan Control · 自动与曲线 | 可选 | 风扇转速不可用时保留温度显示；实际硬件控制和恢复待验收；依赖：fan-driver、decky |
+| oxp3-cpu | Boiler CPU Control · EPP 与分组限频 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
 | intel-cpu-microcode | Intel CPU 微码 · Panther Lake | 可选 | 可选构件，默认留空。安装与维护均使用 onexplayer-intel-microcode-v1 早期 initramfs 事务，按 CPUID 和平台标志匹配并保留原启动文件供恢复。OXP3 B 槽已验证 0x11d，X2 Mini 真机待验收。 |
-| charging | X2 Mini Battery · 电池遥测 | 可选 | 电量遥测与机型适用的充电控制；S4 由独立插件管理；依赖：fan-driver、decky |
+| charging | Boiler Battery Control · 电量与充电 | 可选 | 电量遥测与机型适用的充电控制；S4 由独立插件管理；依赖：fan-driver、decky |
 | s2s4 | Boiler S2-S4 switcher | 可选 | 独立 Decky 插件。构建准备从上游最新正式版解析并锁定共享载荷；安装和维护使用已校验的锁定版本；依赖：decky |
-| oxp3-light | OXP3 Light · 三分区灯光控制 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
+| oxp3-light | Boiler Lighting Control · 分区灯光 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
 | legacy-runtime | 音量键与电量显示修复 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |
 | windows-reboot | 重启进入 Windows · Decky 按钮与桌面快捷方式 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示；依赖：decky |
 | decky | Decky Loader · 插件运行环境 | 可选 | 完整复用 OXP3 公共适配；系统与实际接口依赖独立检查，机型不匹配只提示。 |

@@ -1,0 +1,29 @@
+{
+  "kind": "BoilerFT9365DualDriverEnrollmentPreview",
+  "license": "LGPL-2.1-or-later",
+  "merged_commit": "1019945ed51302c248816603b33cb608728845ec",
+  "build_input": "Arch Linux Archive 2026-07-16, OpenCV 4.6",
+  "base": {
+    "size": 688904,
+    "sha256": "e1b8e22555c0ebb658edee9e6dfc9d9914e5ad8015ce801bdb8c23e3c7a5dd76"
+  },
+  "output": {
+    "size": 693504,
+    "sha256": "b7fd97e710dafab05a7f473618486b6e28637427293a767f41d89d0aec7ca39e"
+  },
+  "recipe": {
+    "ft9365-release.patch": {
+      "size": 26425,
+      "sha256": "809fed66eaab4a523b0cd868d3f18ea408f37a792d5d055752b98de50fe8d6df"
+    },
+    "build-dual-inner.sh": {
+      "size": 1380,
+      "sha256": "15ca80cc84869be9c4ea65de655d09be71be4f9037f7b3864013e1c2413bb6fe"
+    },
+    "build-dual-retry.sh": {
+      "size": 453,
+      "sha256": "3321baee94c275c3be6c1451aa54560c65ce5822cd516baecef26a16b212b7a4"
+    }
+  },
+  "acceptance": "Dual driver Linux suites and binding smoke passed. Physical held-contact acceptance pending."
+}

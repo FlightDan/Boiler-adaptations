@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "ComponentManifest",
   "id": "boiler:s2s4",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "name": {
     "en": "Boiler S2-S4 switcher",
     "zh": "Boiler S2-S4 switcher"
@@ -47,7 +47,7 @@
       "source": "common/sleep/runtime/package.json",
       "target": "var/lib/oxp3-installer/decky/runtime/plugins/Boiler-S2S4-Switcher/package.json",
       "size": 59,
-      "sha256": "a53306fcee5238827678cc3fa593cc39750e3aee2e717503f25fe60a78899cd7",
+      "sha256": "59c68409c0cf5d1d7d0dc4a8e44e8054b073935a75acdc3d6bce1a768d25c0bb",
       "mode": 420
     },
     {

@@ -75,8 +75,8 @@
     },
     {
       "path": "brands/onexplayer/common/battery/power/battery-plugin-index.js",
-      "size": 14583,
-      "sha256": "f54f9ef815135872f3d360f32366cd52ca4644857b2397062421a653c9488cbf"
+      "size": 15027,
+      "sha256": "8fabe33d14e25cbd75eeb07977fcd94533cee95c34176674b7a302d2165976f0"
     },
     {
       "path": "brands/onexplayer/common/battery/power/battery-plugin-main.py",
@@ -90,8 +90,8 @@
     },
     {
       "path": "brands/onexplayer/common/battery/power/test_power_backend.py",
-      "size": 2889,
-      "sha256": "1dc8abaec77419585a703533d2c4f5a736266c7933879d4ae418a7c1993a72fd"
+      "size": 5375,
+      "sha256": "bbfd43ce1a2bd2199f698fcf271b307648de9b4d3e9a81758a98dfb9beddddb6"
     },
     {
       "path": "brands/onexplayer/common/battery/sleep-router.conf",
@@ -349,21 +349,6 @@
       "sha256": "68d4eca256cfe27f13494089cb7957fca429e4739aaa0ad0953717c6e866b1a5"
     },
     {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/cpu/index.js",
-      "size": 24877,
-      "sha256": "18098f47d912db8bec76c7768ed59021ed6a2f1b82a7c5e199119181ec47d624"
-    },
-    {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/fan/index.js",
-      "size": 7475,
-      "sha256": "b1e611a11504f1146e00e7519c1ec8f2fc490230af82a7375c772347b580b71c"
-    },
-    {
-      "path": "brands/onexplayer/oxp3/current/plugin-i18n/light/index.js",
-      "size": 15467,
-      "sha256": "b33b21b07047f280d2b13c6c7d9952f56d04ae3027e4c6ed3fd5f7521828c23e"
-    },
-    {
       "path": "brands/onexplayer/oxp3/current/upstream-20261029/20-oxp3-speaker-resume.conf",
       "size": 41,
       "sha256": "bb9d378a3b1b5fa783d668c982a6e94779a5a289170d4fa00531475302031601"
@@ -465,13 +450,13 @@
     },
     {
       "path": "brands/onexplayer/oxp3/manifest.json",
-      "size": 16407,
-      "sha256": "748a8749b4757dfbf2b0b39e4cadfcd8ea4a8ab2f80831365e9ac62f7e37719d"
+      "size": 16845,
+      "sha256": "132f85eb14bade360cf2ceb16be409e1aef4265153905de5bdd37f829911d717"
     },
     {
       "path": "brands/onexplayer/oxp3/model.md",
-      "size": 7591,
-      "sha256": "59bf2ebd1bced171efd4763d645526521040039370a3862f0ea1ffd8e9be8d2f"
+      "size": 7650,
+      "sha256": "183898db66011b24e7b71b20b2c2b09737cd6109e078d0fc9011e9baa0e8abd7"
     },
     {
       "path": "brands/onexplayer/oxp3/scripts/autoflatpaks-compat/README.txt",
@@ -774,44 +759,44 @@
       "sha256": "c53c91e39cf96f869bc5aec56338313087626edf2bc4466d1f31520e153f8d0e"
     },
     {
+      "path": "brands/onexplayer/x2-mini/current/fan/fan.py",
+      "size": 5513,
+      "sha256": "00ba951c26cced5ba23cae90355056e985ca238a5e1a248ef82f4c6d69a74293"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/main.py",
+      "size": 1514,
+      "sha256": "7d02c2c33f13af4a2978fd6ffc4baa67ad4c0ec522f43f292f68692233a44c95"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/module-lock.json",
+      "size": 1224,
+      "sha256": "1849d76e15ef523542b1316773581553b0c2cd495df209571e99b1df2499be2e"
+    },
+    {
+      "path": "brands/onexplayer/x2-mini/current/fan/x2-mini-dmi.patch",
+      "size": 351,
+      "sha256": "49253ffd57e93672dc98a1b15889c335c2429d382357d4cd5dfeb49d6256114f"
+    },
+    {
       "path": "brands/onexplayer/x2-mini/current/fingerprint/69-boiler-x2-fingerprint.rules",
       "size": 1520,
       "sha256": "72f6699907d549caa7123a3dff5954f62a048a9ce0b522588392841e2620c5b6"
     },
     {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/50-boiler-fte3600.conf",
-      "size": 68,
-      "sha256": "f60df742bc433749ce400834fcbba670b99a25ef37de5091de8cea9ce6af5532"
-    },
-    {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/boiler-fte3600.service",
-      "size": 204,
-      "sha256": "aa8b7940fd0ebda217163d23c1e1d7606381c08ed2883cfa61781d5b7c1a7057"
-    },
-    {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/load.sh",
-      "size": 2192,
-      "sha256": "f9a79c68f7feb5d1f0f7d884eb2ff4215ed11280eb251ddc9f9819412593f5a4"
-    },
-    {
-      "path": "brands/onexplayer/x2-mini/current/fingerprint/fte3600/module-lock.json",
-      "size": 562,
-      "sha256": "bdc912f2075fceb59c1aa7d19478e211078c22c85b4d2d9d93008be418cf9741"
-    },
-    {
       "path": "brands/onexplayer/x2-mini/current/power/battery_control.py",
-      "size": 804,
-      "sha256": "54fbb98cbb3e11853a2275c8aeceb15bb29ec2a601266d0dd68b7d0bcc83e69c"
+      "size": 1781,
+      "sha256": "1df9ce481ea83d79d9074f0493744a0d75cd1cd5c7f7610226f0b55b6938a71c"
     },
     {
       "path": "brands/onexplayer/x2-mini/manifest.json",
-      "size": 19635,
-      "sha256": "ce2d19cc4ecde2af17a745a743631d84b233ecefd40648adc3fb0943f14e220e"
+      "size": 20556,
+      "sha256": "b9690ba1dee8cba8014c85061d29244d18b52fdd2d0f15748c5a069036c7f698"
     },
     {
       "path": "brands/onexplayer/x2-mini/model.md",
-      "size": 9405,
-      "sha256": "0e4183491206569d1bebd582dfb4ee563b65f6f85a29ad9e83139150d4b87403"
+      "size": 9394,
+      "sha256": "cac70357ee6866e0cee541d26d0cb5d54b743304a3abe8ead184f9620394644b"
     },
     {
       "path": "brands/onexplayer/x2-mini/scripts/build-x2-hdr-overlay.py",
@@ -939,6 +924,56 @@
       "sha256": "b884f86cff6889a5553b84919dc3109d2a84955616565035d7d53bdcfc7cb62c"
     },
     {
+      "path": "common/decky/control-frontends/cpu/index.js",
+      "size": 25344,
+      "sha256": "d266a97589e25e6ae3bca3d2b0eeec92619d67d8794fd01305eb0f4fb48d2b58"
+    },
+    {
+      "path": "common/decky/control-frontends/fan/index.js",
+      "size": 7948,
+      "sha256": "c08a8930abaa680b973f3c1f0f94a9fd187a554d3fe96c34387f3e7c1a8b7c98"
+    },
+    {
+      "path": "common/decky/control-frontends/light/index.js",
+      "size": 15796,
+      "sha256": "7a3b604e518a163508efa38451dd3b5784b8b2607a53668ded63a333ca5fe381"
+    },
+    {
+      "path": "common/decky/control-labels/README.md",
+      "size": 1261,
+      "sha256": "424e1f70b6718debdb242ab61cf48c49e51132d29aa7c1cf60b41d1d1f1871e4"
+    },
+    {
+      "path": "common/decky/control-labels/build.py",
+      "size": 6756,
+      "sha256": "da9d1eee3bb93fefa49dc720f9476a03f9a151c03f135b86358039b7aeae5e92"
+    },
+    {
+      "path": "common/decky/control-labels/check-output.py",
+      "size": 1907,
+      "sha256": "a5a0f4998a1900cdc815641c9091f8156aa515269a8f3a8b526de0969fa33342"
+    },
+    {
+      "path": "common/decky/control-labels/decky-3.3.1-source.patch",
+      "size": 4307,
+      "sha256": "b5bfac30ed70e2645b952cbf8d9384587366a37820df9d7e08fc3380852a2e76"
+    },
+    {
+      "path": "common/decky/control-labels/make-source-patch.py",
+      "size": 3416,
+      "sha256": "adf479f6807e4e88f704c8df4ba96396274d9ced8172089231e7863bab388d4e"
+    },
+    {
+      "path": "common/decky/control-labels/source-lock.json",
+      "size": 1156,
+      "sha256": "c61c130300d1324a0c9443df690c4e24cd6c47d13fcd259e0f57cabd118e84ff"
+    },
+    {
+      "path": "common/decky/control-labels/test_build.py",
+      "size": 2576,
+      "sha256": "280138f48efa0aafe5ed930226cb6eac9b2614baa485ef9398a138c5f6edc073"
+    },
+    {
       "path": "common/fingerprint/bridge/index.js",
       "size": 22838,
       "sha256": "d4f8fd00deebdf06ffd958be8d42272329409e861bb4fe711bbd2e886e8fb227"
@@ -957,6 +992,31 @@
       "path": "common/fingerprint/bridge/plugin.json",
       "size": 111,
       "sha256": "53e738e0537c26000f51a6937ac600c30633666cc6d94a6ff7067c24a09eefb7"
+    },
+    {
+      "path": "common/fingerprint/enrollment/index.js",
+      "size": 22947,
+      "sha256": "cc633d3f0da56fff3236dcfa766f068cf86370326f18d8056b75c4f1d4b2158f"
+    },
+    {
+      "path": "common/fingerprint/enrollment/main.py",
+      "size": 47767,
+      "sha256": "1c3e5362fb337ee90edf38ef1a6bf6e8e3da95bffa1b25cd61419c13a28a41b4"
+    },
+    {
+      "path": "common/fingerprint/enrollment/source-lock.json",
+      "size": 807,
+      "sha256": "9bf966ba4dfc77e0b72d867f0144407853f8f84b852ee6e15637501f6b52ff8b"
+    },
+    {
+      "path": "common/fingerprint/enrollment/test_progress.py",
+      "size": 3863,
+      "sha256": "00ee6e000f0c8e57cb8c3e6cc4c75227468af42f56f0add52498edea61673aa0"
+    },
+    {
+      "path": "common/fingerprint/enrollment/test_prompt.mjs",
+      "size": 890,
+      "sha256": "576e1d633813f4861dc5a348269d660a11298b94bfcbdb274bdedbc45e5f166e"
     },
     {
       "path": "common/fingerprint/kde/README.md",
@@ -1009,17 +1069,57 @@
       "sha256": "1b360bed5d2ef011f25c207f5724001c4195171fe861c6d0bd9c25a19c91719a"
     },
     {
-      "path": "common/fingerprint/providers/bf63112/source.toon",
+      "path": "common/fingerprint/model/BF63112/source.toon",
       "size": 666,
       "sha256": "daeef533898e107e132136f01c4177c78cbed3f606ac9138ef3c954d65567a5a"
     },
     {
-      "path": "common/fingerprint/providers/fte3600/source.toon",
-      "size": 683,
-      "sha256": "e321b11571b94a7455fb754496a238078026073295fbee6202687644a9012a71"
+      "path": "common/fingerprint/model/FTE3600/50-boiler-fte3600.conf",
+      "size": 68,
+      "sha256": "f60df742bc433749ce400834fcbba670b99a25ef37de5091de8cea9ce6af5532"
     },
     {
-      "path": "common/fingerprint/providers/identity.py",
+      "path": "common/fingerprint/model/FTE3600/boiler-fte3600.service",
+      "size": 204,
+      "sha256": "aa8b7940fd0ebda217163d23c1e1d7606381c08ed2883cfa61781d5b7c1a7057"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/enrollment/build-dual-inner.sh",
+      "size": 1380,
+      "sha256": "15ca80cc84869be9c4ea65de655d09be71be4f9037f7b3864013e1c2413bb6fe"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/enrollment/build-dual-retry.sh",
+      "size": 453,
+      "sha256": "3321baee94c275c3be6c1451aa54560c65ce5822cd516baecef26a16b212b7a4"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/enrollment/ft9365-release.patch",
+      "size": 26425,
+      "sha256": "809fed66eaab4a523b0cd868d3f18ea408f37a792d5d055752b98de50fe8d6df"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/enrollment/source-lock.json",
+      "size": 1001,
+      "sha256": "b9bac8af2bb255d6e3a02d7a3ec13ea26cf11812ac27376ba306be04578b474d"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/load.sh",
+      "size": 2192,
+      "sha256": "f9a79c68f7feb5d1f0f7d884eb2ff4215ed11280eb251ddc9f9819412593f5a4"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/module-lock.json",
+      "size": 562,
+      "sha256": "bdc912f2075fceb59c1aa7d19478e211078c22c85b4d2d9d93008be418cf9741"
+    },
+    {
+      "path": "common/fingerprint/model/FTE3600/source.toon",
+      "size": 693,
+      "sha256": "e827f7335b17deed1bb36e3867515ea21f7e1f272ea68771a0d32b22a8c13fb7"
+    },
+    {
+      "path": "common/fingerprint/model/identity.py",
       "size": 3171,
       "sha256": "618e043890fd6607407e90dbe61f2dbc34094e72c3df971ffeb17823b204a697"
     },
@@ -1212,6 +1312,11 @@
       "path": "common/gpu/intel/xe/xevmafix-724/transforms/xevma_model_advisory.py",
       "size": 1756,
       "sha256": "a7b3b3b2b53763558f0835ce002677a508d8a8612baba1b0d6c835d001b3f9ad"
+    },
+    {
+      "path": "common/graphics/intel/opti2xmx/local-candidate-lock.json",
+      "size": 4644,
+      "sha256": "54a9034f52a1ce7cf88d5eb3f8794ff854b37da75e67885da6d8158082ad1914"
     },
     {
       "path": "common/network/intel/be201/build-recipe.json",
@@ -1656,7 +1761,7 @@
     {
       "path": "common/sleep/install.json",
       "size": 2597,
-      "sha256": "1984a6e46b00c55494402eccef801bb1ff1ac7e1f5ddc5cbedda75899f335593"
+      "sha256": "b13e8af42f1eb0a7fa76bdf32c2b165b42616835bff90741230a2157756760a5"
     },
     {
       "path": "common/sleep/runtime/90-boiler-sleep.conf",
@@ -1681,7 +1786,7 @@
     {
       "path": "common/sleep/runtime/package.json",
       "size": 59,
-      "sha256": "a53306fcee5238827678cc3fa593cc39750e3aee2e717503f25fe60a78899cd7"
+      "sha256": "59c68409c0cf5d1d7d0dc4a8e44e8054b073935a75acdc3d6bce1a768d25c0bb"
     },
     {
       "path": "common/sleep/runtime/plugin.json",
@@ -1696,7 +1801,7 @@
     {
       "path": "common/sleep/source-lock.json",
       "size": 1590,
-      "sha256": "783302671a9f05a3434553a9842070329fdcdd9856866caecf418232582a9fc2"
+      "sha256": "c4098e9f03ad3b22925e37a40bb4877ec33b1588b15c4c834c1a967ec9225169"
     },
     {
       "path": "common/ssd/acer/gm7/GM7_POLICY.md",
@@ -1720,13 +1825,13 @@
     },
     {
       "path": "devices/onexplayer/oxp3.toon",
-      "size": 22978,
-      "sha256": "c2c2427b5e26a01d16e1805462fb4740e0b79c061f8a3fe5ab92ee57d41a199d"
+      "size": 23333,
+      "sha256": "450ea971721bb4a0b408601fb0d5ab385cc863c395118ccced1e44909e1583b9"
     },
     {
       "path": "devices/onexplayer/x2-mini.toon",
-      "size": 19974,
-      "sha256": "48f0c905cde23d92c4354dc5a0de8d07db435a40a3f0e34f19216883f8477aca"
+      "size": 20702,
+      "sha256": "e10adcf129f2ec57da6ab8dd02732e59bf2a7ac05979273adcf97eaec11fe25b"
     },
     {
       "path": "docs/ADAPTATIONS.md",
@@ -1780,8 +1885,8 @@
     },
     {
       "path": "fingerprint-source-lock.json",
-      "size": 4391,
-      "sha256": "e21c367747cd4e2055b54cbf2eb9ca1b7b5c2c40f0ca2f75fc1f080feaba7285"
+      "size": 4328,
+      "sha256": "a08e1cad9a5d9586c80a0db968fef4f3a7cb10e789d9c352ee25b2897d59c0b7"
     },
     {
       "path": "licenses/GPL-2.0.txt",
@@ -1817,6 +1922,11 @@
       "path": "records/migrations/bmi260-source-relocation-20261103.json",
       "size": 5237,
       "sha256": "460226bb632cac6dbd8849ac715bc6483da64de509fd72b606a6499c9c2b7b79"
+    },
+    {
+      "path": "records/migrations/boiler-decky-control-icons-20261121.md",
+      "size": 683,
+      "sha256": "b5225cf51c49615af2ac1b5cb2784a3ed06565d35e77cf0bcae791749b376f9d"
     },
     {
       "path": "records/migrations/branded-model-identity-20261104.md",
@@ -1857,6 +1967,11 @@
       "path": "records/migrations/fingerprint-provider-separation-20261108.md",
       "size": 3699,
       "sha256": "b872dcd563e851fefc863eb6549bbc21c1987cedd71c10b831562c1501c98764"
+    },
+    {
+      "path": "records/migrations/fingerprint-sensor-model-paths-20261121.md",
+      "size": 572,
+      "sha256": "ba40463824563948a2dd2c2f5316b3ae9cf0dd1f003f96b10ffa05eb9b32a351"
     },
     {
       "path": "records/migrations/generic-model-candidate-20261104.md",
@@ -1912,6 +2027,11 @@
       "path": "records/migrations/shared-kde-pam-module-20261114.md",
       "size": 803,
       "sha256": "5e096167bac460372e8f062457edeede20e9ff099746d590a15c11be61c5a0a0"
+    },
+    {
+      "path": "records/migrations/x2-fan-repair-20261120.md",
+      "size": 1188,
+      "sha256": "64e9195dc0b4fbef9b344c39c90d82b7a54e6ef43ba201bcd56ff186bf0b9ca6"
     },
     {
       "path": "records/migrations/x2-fte3600-overlay-20261114.md",
@@ -2129,9 +2249,19 @@
       "sha256": "50737e663a2dea8c21be720ae85f781970823da923aa5e0c9ee0b336805a79a6"
     },
     {
+      "path": "scripts/build-decky-control-model.py",
+      "size": 10930,
+      "sha256": "1029a15c262c6894a13ca57e75e33151b958b806578a7eee9b61d859d8631d9e"
+    },
+    {
+      "path": "scripts/build-fingerprint-enrollment-model.py",
+      "size": 11781,
+      "sha256": "cbd2e9939dc514a45e9b4d22d650a8c8f91ebc9f6cebdf57a23b1b9c07307498"
+    },
+    {
       "path": "scripts/build-fingerprint-overlay.py",
-      "size": 23512,
-      "sha256": "2ab2339abe46b5e8f9f48618873fed43fb60c46742bb13d23c6fa2c589715811"
+      "size": 24431,
+      "sha256": "5548bc502c1f58a51066bbff6f4e42d7038962c8ecd0ededaf0acd985b1ce457"
     },
     {
       "path": "scripts/build-index.py",
@@ -2145,8 +2275,8 @@
     },
     {
       "path": "scripts/build-localized-model.py",
-      "size": 12102,
-      "sha256": "7e4dcf836047084df4bb8d2aabcfaafaa709f6f866b529c57c7d2662bd5cd550"
+      "size": 12066,
+      "sha256": "de029d41b494f3fb0cb69cbc31f9bb435534975ddf5263ca9e015ef53544d869"
     },
     {
       "path": "scripts/build-s4-split-model.py",
@@ -2167,6 +2297,11 @@
       "path": "scripts/build-x2-complete.py",
       "size": 20269,
       "sha256": "88dd710dc90be4059d855bc85dc8cc285a57c5420727fba3d5957e1365671475"
+    },
+    {
+      "path": "scripts/build-x2-repair-model.py",
+      "size": 8258,
+      "sha256": "3424092617d95cebaade30d2fb1dcf1b566d5564db8d6f722b0407b1e6890445"
     },
     {
       "path": "scripts/common-device-sources.py",
@@ -2195,8 +2330,8 @@
     },
     {
       "path": "scripts/refresh-decky-locales.py",
-      "size": 1772,
-      "sha256": "0468b2645ee6815044f8ff13942754837ac169d392789e158e667c97ce93553b"
+      "size": 1736,
+      "sha256": "c7b13fdee0d662df95caa4559dd665cc639803dc45fe79af23a397562788956b"
     },
     {
       "path": "scripts/refresh-model-source-inventory.py",
@@ -2204,9 +2339,19 @@
       "sha256": "46ce7a56c46861ead55ee5dddc58d9b5f97eeb5e9865823050ca888214cd359b"
     },
     {
+      "path": "scripts/refresh-onexplayer-model.py",
+      "size": 15547,
+      "sha256": "6471100c482e972292c9e229bf690e82b65e95a60026ad6f72f39752363241f5"
+    },
+    {
+      "path": "scripts/refresh-opti-model.py",
+      "size": 9771,
+      "sha256": "976f55618825d635c1219ea25acff84ef483c60ccb53cc1d352d54f906ef9841"
+    },
+    {
       "path": "scripts/refresh-s4-release.py",
-      "size": 8251,
-      "sha256": "376626bf39375c82d85b4dc19070775bfc83799f894456b989793cd89d08fdda"
+      "size": 8536,
+      "sha256": "f02c9594130e7af324196bf01dfa796326af1c861cd3edae275453b32f5326d4"
     },
     {
       "path": "scripts/validate-fingerprint-native.py",
@@ -2220,8 +2365,8 @@
     },
     {
       "path": "source-files.txt",
-      "size": 53402,
-      "sha256": "12caa27ecdc7d363eca95711493e4d9043e44e4f23ff79bd2ff4deeeec646d80"
+      "size": 53876,
+      "sha256": "1f990486260e6dbc10b4dd96ef42db50d0eead793cb0bb5bf5702d0726e83929"
     },
     {
       "path": "source-lock.json",
@@ -2255,8 +2400,8 @@
     },
     {
       "path": "tests/test_fingerprint_providers.py",
-      "size": 4573,
-      "sha256": "e86a176995f3ec99b22ec7cb8dd2e417e8417ad01f7b3962e18e3b85c2efe5f0"
+      "size": 4561,
+      "sha256": "c3285b4396b9b0213bfe9f8f78262038210f517a70994eb9972ab1584b3151dd"
     },
     {
       "path": "tests/test_fingerprint_runtime_profile.py",
@@ -2270,8 +2415,8 @@
     },
     {
       "path": "tests/test_fte_helper.py",
-      "size": 3104,
-      "sha256": "51fc65da42f05cc4fa1b1e7e4926f5acb2c268fadc76c8546617c2437beaa6cc"
+      "size": 3083,
+      "sha256": "e3eee2e20c512e890087d3da37111f8af41326bc60eed9972e1382820efb68ee"
     },
     {
       "path": "tests/test_index_models.py",
@@ -2307,6 +2452,11 @@
       "path": "tests/test_x2_catalog_entrypoints.py",
       "size": 1741,
       "sha256": "d698d0e43212bcd16487ffc5deb297459109a6395bd316ee8b4cdd7403ee9f7e"
+    },
+    {
+      "path": "tests/test_x2_fan.py",
+      "size": 2074,
+      "sha256": "b44533741a79ee31994bd859309fc0d60621aed0c3060c31f800527cc1e8138a"
     },
     {
       "path": "tests/test_x2_hdr_overlay.py",
