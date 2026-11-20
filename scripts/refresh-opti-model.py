@@ -61,7 +61,8 @@ def build(project, base, anchor, plugin_zip, runtime_tar, output, version):
     toon_path = onexplayer_source(names, model)
     toon = decoder(snapshot).loads(confined(snapshot, toon_path).read_text(encoding="utf-8"), strict=True)
     row = next(item for item in toon["components"] if item["id"] == "opti2xmx")
-    if SOURCE not in row["sources"] or SOURCE not in names:
+    snapshot_inventory = json.loads(confined(snapshot, "model-source-files.json").read_bytes())
+    if SOURCE not in row["sources"] or SOURCE not in {entry["path"] for entry in snapshot_inventory["files"]}:
         raise ValueError("The model TOON must select the reviewed shared Opti lock")
     lock_bytes = confined(snapshot, SOURCE).read_bytes()
     lock = json.loads(lock_bytes)
