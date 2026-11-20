@@ -2220,8 +2220,8 @@
     },
     {
       "path": "scripts/build-fingerprint-enrollment-model.py",
-      "size": 8067,
-      "sha256": "c9c72cdb7e21f9dca878f1b46d440c3773c4a71c50838ac72e2f2db304a7ffd9"
+      "size": 11781,
+      "sha256": "cbd2e9939dc514a45e9b4d22d650a8c8f91ebc9f6cebdf57a23b1b9c07307498"
     },
     {
       "path": "scripts/build-fingerprint-overlay.py",
