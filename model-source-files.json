@@ -1315,8 +1315,8 @@
     },
     {
       "path": "common/graphics/intel/opti2xmx/local-candidate-lock.json",
-      "size": 4645,
-      "sha256": "7d22ec2dbf3e8feac357d8f33e8c6e6dcc56be96dc5c81c94332201550febee2"
+      "size": 4644,
+      "sha256": "29129649c16ded02e6d590d4697420643122f4b1929dc18c1aa0afd21df66d79"
     },
     {
       "path": "common/network/intel/be201/build-recipe.json",
