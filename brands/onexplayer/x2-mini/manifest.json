@@ -48,7 +48,14 @@
         "common/fingerprint/kde/gamescope-auth/gamescope-auth.patch",
         "common/fingerprint/kde/gamescope-auth/BUILD.md",
         "common/fingerprint/kde/gamescope-auth/polkit-kde-agent-1-v6.7.3-source.tar.gz",
-        "common/fingerprint/kde/gamescope-auth/source-lock.json"
+        "common/fingerprint/kde/gamescope-auth/source-lock.json",
+        "common/fingerprint/enrollment/source-lock.json",
+        "common/fingerprint/enrollment/main.py",
+        "common/fingerprint/enrollment/index.js",
+        "common/fingerprint/model/FTE3600/enrollment/source-lock.json",
+        "common/fingerprint/model/FTE3600/enrollment/ft9365-release.patch",
+        "common/fingerprint/model/FTE3600/enrollment/build-dual-inner.sh",
+        "common/fingerprint/model/FTE3600/enrollment/build-dual-retry.sh"
       ],
       "status": "external_locked_runtime",
       "notes": "Decky 0.1.11 enrolls through KDE and provides the locked Gamescope keyboard agent. The fprintd runtime keeps FTE3600 rules. Keep the Steam PIN fallback."

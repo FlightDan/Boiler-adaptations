@@ -43,7 +43,10 @@
         "common/fingerprint/kde/gamescope-auth/gamescope-auth.patch",
         "common/fingerprint/kde/gamescope-auth/BUILD.md",
         "common/fingerprint/kde/gamescope-auth/polkit-kde-agent-1-v6.7.3-source.tar.gz",
-        "common/fingerprint/kde/gamescope-auth/source-lock.json"
+        "common/fingerprint/kde/gamescope-auth/source-lock.json",
+        "common/fingerprint/enrollment/source-lock.json",
+        "common/fingerprint/enrollment/main.py",
+        "common/fingerprint/enrollment/index.js"
       ],
       "status": "external_locked_runtime",
       "notes": "Decky 0.1.11 enrolls through KDE and provides the locked Gamescope keyboard agent. The fprintd runtime keeps BF63112 rules. Keep the Steam PIN fallback."

@@ -1,0 +1,28 @@
+{
+  "kind": "BoilerFingerprintEnrollmentReadiness",
+  "upstream_repository": "FlightDan/FingerprintUnlock-SteamOS",
+  "upstream_commit": "8be889082ebf4e8df6ad706857d2f59bd701d070",
+  "license": "AGPL-3.0",
+  "files": {
+    "main.py": {
+      "base": {
+        "size": 45920,
+        "sha256": "83cc8eafd7a89d39d2083a7b9dec379efb1796e274d5a53ec01725637a8c07c4"
+      },
+      "output": {
+        "size": 47767,
+        "sha256": "1c3e5362fb337ee90edf38ef1a6bf6e8e3da95bffa1b25cd61419c13a28a41b4"
+      }
+    },
+    "index.js": {
+      "base": {
+        "size": 22838,
+        "sha256": "d4f8fd00deebdf06ffd958be8d42272329409e861bb4fe711bbd2e886e8fb227"
+      },
+      "output": {
+        "size": 22947,
+        "sha256": "cc633d3f0da56fff3236dcfa766f068cf86370326f18d8056b75c4f1d4b2158f"
+      }
+    }
+  }
+}
