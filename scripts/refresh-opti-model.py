@@ -37,7 +37,8 @@ def build(project, base, anchor, plugin_zip, runtime_tar, output, version):
     from maintenance.updates import _version_key
     from protocol.capability_gates import assert_gates
     from protocol.manifest import confined, validate_package
-    from protocol.resource_pool import _safe_path, decoder
+    from protocol.local import _safe_path
+    from protocol.resource_pool import decoder
     from scripts.resources.model_source import onexplayer_source, sources
 
     project, base, output = map(_safe_path, (project, base, output))
