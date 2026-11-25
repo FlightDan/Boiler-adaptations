@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "BoilerComponentDescriptor",
+  "id": "resource:intel-be201-firmware",
+  "name": {
+    "en": "Intel BE201 firmware",
+    "zh": "Intel BE201 固件"
+  },
+  "category": "wireless",
+  "description": {
+    "en": "Source record; runtime integration and hardware acceptance are separate.",
+    "zh": "源码记录；运行时接入和硬件验收分别确认。"
+  },
+  "applicability": {
+    "source": "common/network/intel/be201/source.toon"
+  },
+  "references": [
+    "common/network/intel/be201/source.toon"
+  ],
+  "installation": {
+    "kind": "source-only"
+  },
+  "tests": []
+}
