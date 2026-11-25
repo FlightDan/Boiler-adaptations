@@ -2275,8 +2275,8 @@
     },
     {
       "path": "tests/test_index_models.py",
-      "size": 18075,
-      "sha256": "ac0404a969289dda8829ea424d6dd8ca625e1ac0d835b2ad740a1280a5c1b94d"
+      "size": 18365,
+      "sha256": "d2f31b5050b49c8c84995fd4d7204efbe69e43b07d1021b6ccf49f0746eea0d6"
     },
     {
       "path": "tests/test_model_identity.py",
