@@ -29,6 +29,11 @@ class CatalogTests(unittest.TestCase):
                                 'source':'https://example.invalid/plugin','version':'1.2.3','provenance':'fixture'},
                 'tests':[{'version':'1.2.3','hardware':'fixture','test':'mock','result':'pass','evidence':'private detail'}]}
         (plugin/'component.json').write_text(json.dumps(desc),encoding='utf-8')
+        existing = self.root/'common/network/intel/be201/component.json'
+        existing_desc = json.loads(existing.read_text(encoding='utf-8'))
+        existing_desc['tests'].append({'version':'fixture-version','hardware':'fixture-hardware',
+                                       'test':'fixture-test','result':'fixture-result','evidence':'fixture-detail'})
+        existing.write_text(json.dumps(existing_desc),encoding='utf-8')
         src = self.root/'brands/onexplayer/oxp3'; dest = self.root/'brands/example/oxp3'
         shutil.copytree(src,dest)
         path = self.root/'devices/example/oxp3.toon'; path.parent.mkdir(parents=True)
@@ -47,6 +52,9 @@ class CatalogTests(unittest.TestCase):
         index=json.loads((self.root/'index.json').read_text(encoding='utf-8'))
         row=next(r for r in index['components'] if r['id']=='plugin:example')
         self.assertEqual(row['installation'],{'kind':'engine-hooks-v1'})
+        existing_row = next(r for r in index['components'] if r['id']=='resource:intel-be201-firmware')
+        self.assertEqual(existing_row['tests'], [{'version':'fixture-version','hardware':'fixture-hardware',
+                                                'test':'fixture-test','result':'fixture-result'}])
         self.assertEqual(row['tests'],[{k:desc['tests'][0][k] for k in ('version','hardware','test','result')}])
         models=catalog.identity.common.toon_format.loads((self.root/'models.toon').read_text(encoding='utf-8'),strict=True)
         self.assertIn('device:example-oxp3',[m['id'] for m in models['models']])
