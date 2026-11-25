@@ -11,6 +11,14 @@ catalog = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catalog)
 
 class CatalogTests(unittest.TestCase):
+    def test_gm7_is_listed_in_hardware(self):
+        descriptor = json.loads((ROOT/'common/catalog-options/ssd-gm7-boot-repair/component.json').read_text(encoding='utf-8'))
+        index = json.loads((ROOT/'index.json').read_text(encoding='utf-8'))
+        row = next(item for item in index['components'] if item['id'] == 'ssd:gm7-boot-repair')
+        self.assertEqual(descriptor['category'], 'hardware')
+        self.assertEqual(row['category'], 'hardware')
+        self.assertEqual(row['installation']['group'], 'repairs')
+
     def setUp(self):
         model_tests.IdentityTests.setUp(self)
         for source in (ROOT/'common').rglob('component.json'):
