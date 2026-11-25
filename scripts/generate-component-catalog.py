@@ -11,6 +11,8 @@ identity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(identity)
 ID = re.compile(r'[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*\Z')
 CATEGORIES = {'wireless', 'cpu', 'gpu', 'hardware', 'plugins', 'repairs'}
+# Match the installer's component package version grammar.
+VERSION = re.compile(r'[0-9]+(?:\.[0-9]+){1,3}(?:[-+][A-Za-z0-9.+-]+)?\Z')
 
 def string(value):
     return isinstance(value, str) and bool(value.strip())
@@ -62,6 +64,7 @@ def generate(root=ROOT, check=False):
                 if (set(install) != {'kind','script','phases','source','version','provenance'}
                         or install['script'] != 'install.sh' or install['phases'] != ['apply','verify','restore']
                         or not all(string(install[k]) for k in ('source','version','provenance'))
+                        or not VERSION.fullmatch(install['version'])
                         or not identity.adaptations.local(root, (path.parent/'install.sh').relative_to(root).as_posix()).is_file()):
                     raise ValueError('Invalid engine hooks: '+name)
                 projection = {'kind':kind}

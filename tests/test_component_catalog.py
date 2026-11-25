@@ -59,6 +59,11 @@ class CatalogTests(unittest.TestCase):
         models=catalog.identity.common.toon_format.loads((self.root/'models.toon').read_text(encoding='utf-8'),strict=True)
         self.assertIn('device:example-oxp3',[m['id'] for m in models['models']])
         catalog.generate(self.root,check=True)
+        desc['installation']['version'] = 'latest'
+        (plugin/'component.json').write_text(json.dumps(desc),encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Invalid engine hooks'): catalog.generate(self.root)
+        desc['installation']['version'] = '1.2.3'
+        (plugin/'component.json').write_text(json.dumps(desc),encoding='utf-8')
         (self.root/'index.json').write_text('{}',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'Generated view differs'): catalog.generate(self.root,check=True)
 
