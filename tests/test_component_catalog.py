@@ -80,7 +80,8 @@ class CatalogTests(unittest.TestCase):
         duplicate = self.root/'common/decky/duplicate/component.json'
         duplicate.parent.mkdir(parents=True)
         shutil.copy2(original, duplicate)
-        with self.assertRaisesRegex(ValueError, 'duplicate component'): catalog.generate(self.root)
+        with self.assertRaisesRegex(ValueError, r'Duplicate component ID .*core-decky/component.json.*duplicate/component.json'):
+            catalog.generate(self.root)
         duplicate.unlink()
         descriptor = json.loads(original.read_text(encoding='utf-8'))
         descriptor['installation'] = {'kind':'engine-hooks-v1', 'script':'install.sh', 'phases':['apply','verify','restore'],
@@ -94,11 +95,50 @@ class CatalogTests(unittest.TestCase):
         model_tests.IdentityTests.save(self,path,model)
         with self.assertRaisesRegex(ValueError, 'component mapping'): catalog.generate(self.root)
 
+    def test_wireless_descriptions_are_deterministic_and_checked(self):
+        catalog.generate(self.root)
+        index_path = self.root/'index.json'
+        generated = index_path.read_bytes()
+        rows = json.loads(generated)['components']
+        self.assertEqual([row['id'] for row in rows], sorted(row['id'] for row in rows))
+        firmware_ids = {f'{connection}:{vendor}' for connection in ('wifi', 'bluetooth')
+                        for vendor in ('intel', 'realtek', 'mediatek')}
+        firmware_ids.add('resource:intel-be201-firmware')
+        wireless = {row['id']: row for row in rows if row['category'] == 'wireless'}
+        self.assertLessEqual(firmware_ids, set(wireless))
+        for component_id in sorted(firmware_ids):
+            row = wireless[component_id]
+            descriptor = json.loads((self.root/row['path']).read_bytes())
+            self.assertEqual(row['description'], descriptor['description'])
+            self.assertIn('通用固件', row['description']['zh'])
+        catalog.generate(self.root)
+        self.assertEqual(generated, index_path.read_bytes())
+
+        path = self.root/'common/catalog-options/wifi-intel/component.json'
+        descriptor = json.loads(path.read_bytes())
+        descriptor['description']['zh'] = '修改后的摘要'
+        path.write_bytes(catalog.identity.json_bytes(descriptor))
+        with self.assertRaisesRegex(ValueError, 'Generated view differs: index.json'):
+            catalog.generate(self.root, check=True)
+        self.assertEqual(generated, index_path.read_bytes())
+        del descriptor['description']
+        path.write_bytes(catalog.identity.json_bytes(descriptor))
+        with self.assertRaisesRegex(ValueError, r'wifi-intel/component.json: description'):
+            catalog.generate(self.root)
+
+    def test_invalid_descriptor_directory_names_are_reported(self):
+        path = self.root/'common/invalid folder/component.json'
+        path.parent.mkdir()
+        shutil.copy2(self.root/'common/catalog-options/wifi-intel/component.json', path)
+        with self.assertRaisesRegex(ValueError, 'Invalid or duplicate component descriptor path: common/invalid folder/component.json'):
+            catalog.generate(self.root)
+
     def test_invalid_descriptor_and_model_reference(self):
         path=self.root/'common/catalog-options/core-decky/component.json'
         desc=json.loads(path.read_text(encoding='utf-8')); desc['references']=['../escape']
         path.write_text(json.dumps(desc),encoding='utf-8')
-        with self.assertRaises(ValueError): catalog.generate(self.root)
+        with self.assertRaisesRegex(ValueError, r'core-decky/component.json.*\.\./escape'):
+            catalog.generate(self.root)
         desc['references']=[]; path.write_text(json.dumps(desc),encoding='utf-8')
         modelpath=self.root/'devices/onexplayer/oxp3.toon'
         model=catalog.identity.common.toon_format.loads(modelpath.read_text(encoding='utf-8'),strict=True)

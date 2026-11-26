@@ -8,8 +8,8 @@
   },
   "category": "wireless",
   "description": {
-    "en": "Existing installer option; availability and execution are determined by the installer.",
-    "zh": "现有安装器选项；可用性和执行由安装器决定。"
+    "en": "Shared Intel Bluetooth firmware for compatible adapters.",
+    "zh": "Intel 蓝牙 通用固件，适用于兼容的无线网卡。"
   },
   "applicability": {
     "note": "Installer evaluates applicability."

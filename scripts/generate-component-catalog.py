@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('identity', ROOT/'scripts/model-identity.py')
 identity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(identity)
+DESCRIPTOR_PATH = re.compile(r'(?:common|brands)/(?:[a-zA-Z0-9][a-zA-Z0-9_.-]*/)+component\.json\Z')
 ID = re.compile(r'[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*\Z')
 CATEGORIES = {'wireless', 'cpu', 'gpu', 'hardware', 'plugins', 'repairs'}
 # Match the installer's component package version grammar.
@@ -22,24 +23,41 @@ def localized(value):
 
 def generate(root=ROOT, check=False):
     root = Path(root).resolve()
-    rows, ids = [], set()
+    rows, ids, paths = [], {}, set()
     for base in ('common', 'brands'):
         for path in sorted((root/base).rglob('component.json')):
             name = path.relative_to(root).as_posix()
-            identity.adaptations.local(root, name)
-            d = json.loads(path.read_text(encoding='utf-8'))
+            if not DESCRIPTOR_PATH.fullmatch(name) or name.casefold() in paths:
+                raise ValueError('Invalid or duplicate component descriptor path: ' + name)
+            paths.add(name.casefold())
+            try:
+                d = json.loads(identity.adaptations.local(root, name).read_text(encoding='utf-8'))
+            except (OSError, ValueError) as error:
+                raise ValueError(f'Cannot read component descriptor {name}: {error}') from error
             required = {'schema_version','kind','id','name','category','description','applicability','references','installation','tests'}
-            if (not isinstance(d, dict) or set(d) != required or type(d['schema_version']) is not int or d['schema_version'] != 1
+            if not isinstance(d, dict):
+                raise ValueError('Expected a component descriptor object: ' + name)
+            if missing := sorted(required - d.keys()):
+                raise ValueError(f'Missing component fields in {name}: {", ".join(missing)}')
+            if (set(d) != required or type(d['schema_version']) is not int or d['schema_version'] != 1
                     or d['kind'] != 'BoilerComponentDescriptor' or not isinstance(d['id'], str) or not ID.fullmatch(d['id'])
-                    or d['id'].casefold() in ids or not localized(d['name']) or not localized(d['description'])
-                    or d['category'] not in CATEGORIES or not isinstance(d['applicability'], dict)
-                    or not isinstance(d['references'], list) or len(set(d['references'])) != len(d['references'])
+                    or not localized(d['name']) or not localized(d['description'])
+                    or not isinstance(d['category'], str) or d['category'] not in CATEGORIES
+                    or not isinstance(d['applicability'], dict) or not isinstance(d['references'], list)
+                    or not all(string(ref) for ref in d['references']) or len(set(d['references'])) != len(d['references'])
                     or not isinstance(d['tests'], list)):
-                raise ValueError('Invalid or duplicate component descriptor: '+name)
-            ids.add(d['id'].casefold())
+                raise ValueError('Invalid component descriptor: ' + name)
+            component_id = d['id'].casefold()
+            if component_id in ids:
+                raise ValueError(f'Duplicate component ID {component_id}: {ids[component_id]} and {name}')
+            ids[component_id] = name
             for ref in d['references']:
-                if not isinstance(ref, str) or not identity.adaptations.local(root, ref).is_file():
-                    raise ValueError('Missing component reference: '+str(ref))
+                try:
+                    target = identity.adaptations.local(root, ref)
+                except ValueError as error:
+                    raise ValueError(f'Invalid component reference in {name}: {error}') from error
+                if not target.is_file():
+                    raise ValueError(f'Missing component reference in {name}: {ref}')
             summaries = []
             for test in d['tests']:
                 if (not isinstance(test, dict) or not {'version','hardware','test','result'} <= set(test)
@@ -93,6 +111,11 @@ def generate(root=ROOT, check=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=('write','check'))
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('action', nargs='?', choices=('write', 'check'))
+    mode.add_argument('--check', action='store_true', help='Verify generated files without writing them')
     args = parser.parse_args()
-    print('Components:',generate(check=args.action=='check'))
+    try:
+        print('Components:', generate(check=args.check or args.action == 'check'))
+    except (OSError, ValueError) as error:
+        parser.exit(1, f'{error}\n')

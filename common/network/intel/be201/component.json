@@ -8,8 +8,8 @@
   },
   "category": "wireless",
   "description": {
-    "en": "Source record; runtime integration and hardware acceptance are separate.",
-    "zh": "源码记录；运行时接入和硬件验收分别确认。"
+    "en": "Shared Intel BE201 c106 Wi-Fi and Bluetooth firmware.",
+    "zh": "Intel BE201 c106 Wi-Fi 与蓝牙通用固件。"
   },
   "applicability": {
     "source": "common/network/intel/be201/source.toon"

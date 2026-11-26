@@ -10,8 +10,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared Intel Bluetooth firmware for compatible adapters.",
+        "zh": "Intel 蓝牙 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/bluetooth-intel/component.json",
       "installation": {
@@ -30,8 +30,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared MediaTek Bluetooth firmware for compatible adapters.",
+        "zh": "MediaTek 蓝牙 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/bluetooth-mediatek/component.json",
       "installation": {
@@ -50,8 +50,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared Realtek Bluetooth firmware for compatible adapters.",
+        "zh": "Realtek 蓝牙 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/bluetooth-realtek/component.json",
       "installation": {
@@ -211,8 +211,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Source record; runtime integration and hardware acceptance are separate.",
-        "zh": "源码记录；运行时接入和硬件验收分别确认。"
+        "en": "Shared Intel BE201 c106 Wi-Fi and Bluetooth firmware.",
+        "zh": "Intel BE201 c106 Wi-Fi 与蓝牙通用固件。"
       },
       "path": "common/network/intel/be201/component.json",
       "installation": {
@@ -284,8 +284,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared Intel Wi-Fi firmware for compatible adapters.",
+        "zh": "Intel Wi-Fi 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/wifi-intel/component.json",
       "installation": {
@@ -304,8 +304,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared MediaTek Wi-Fi firmware for compatible adapters.",
+        "zh": "MediaTek Wi-Fi 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/wifi-mediatek/component.json",
       "installation": {
@@ -324,8 +324,8 @@
       },
       "category": "wireless",
       "description": {
-        "en": "Existing installer option; availability and execution are determined by the installer.",
-        "zh": "现有安装器选项；可用性和执行由安装器决定。"
+        "en": "Shared Realtek Wi-Fi firmware for compatible adapters.",
+        "zh": "Realtek Wi-Fi 通用固件，适用于兼容的无线网卡。"
       },
       "path": "common/catalog-options/wifi-realtek/component.json",
       "installation": {
