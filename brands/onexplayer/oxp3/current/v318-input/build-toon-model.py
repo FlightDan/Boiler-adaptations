@@ -31,6 +31,7 @@ STARTUP_TARGETS = {
     'etc/systemd/system/multi-user.target.d/97-boiler-oxp3-controller-input.conf': 0o644,
     'etc/systemd/user/boiler-oxp3-steam-keyboard.service.d/zzzz-boiler-oxp3-controller-input.conf': 0o644,
     'var/lib/boiler/oxp3/controller-input/persistent-launch.py': 0o644,
+    'var/lib/boiler/oxp3/controller-input/pointer-passthrough.py': 0o644,
     'var/lib/boiler/oxp3/controller-input/input/inputplumber-stock': 0o755,
     'var/lib/boiler/oxp3/controller-input/input/inputplumber-gyro': 0o755,
 }

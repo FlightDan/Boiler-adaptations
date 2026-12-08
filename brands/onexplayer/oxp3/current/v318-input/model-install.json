@@ -2,14 +2,14 @@
   "schema_version": 1,
   "kind": "ComponentManifest",
   "id": "oxp3:controller-input",
-  "version": "2026.12.08.2",
+  "version": "2026.12.09.1",
   "name": {
     "zh": "OP3 手柄输入更新",
     "en": "OP3 controller input update"
   },
   "description": {
-    "zh": "默认安装，开机自动加载新版手柄驱动。新版驱动启动失败时回退到原驱动。",
-    "en": "Installs by default and loads the updated controller driver on every boot, with fallback to the prior system driver on startup failure."
+    "zh": "默认安装并开机加载手柄驱动，键鼠模式摇杆鼠标直通系统。驱动启动失败时回退到原驱动。",
+    "en": "Installs the controller driver and mouse passthrough at boot, with fallback to the prior system driver on startup failure."
   },
   "optional": true,
   "default": true,
@@ -65,8 +65,8 @@
     },
     {
       "source": "payload/oxp3/controller-input/systemd/controller-input.service.conf",
-      "size": 152,
-      "sha256": "5b9c0bcc54bf33dd4eb7042e012b843ca36ca31052fb8b9136161d4c3a6b6d8f",
+      "size": 250,
+      "sha256": "b378f6ee3b4527aab799d0bcfd038a635ce0d310503712ce20e6cba3db0d2f29",
       "target": "etc/systemd/system/inputplumber.service.d/zzzz-boiler-oxp3-controller-input.conf",
       "mode": 420
     },
@@ -145,6 +145,13 @@
       "size": 34523,
       "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
       "target": "var/lib/boiler/oxp3/controller-input/source/LICENSE-AGPL-3.0",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/pointer-passthrough.py",
+      "size": 1937,
+      "sha256": "178c7f5fd7bff8c5b5fe8fee3b9d6c993d0626ea8d33e2dd74298ae85fae83a3",
+      "target": "var/lib/boiler/oxp3/controller-input/pointer-passthrough.py",
       "mode": 420
     }
   ]

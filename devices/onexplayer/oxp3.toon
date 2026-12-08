@@ -103,9 +103,9 @@ components[32]:
     recommendation: recommended
     default: true
     dependencies[1]: input
-    sources[8]: brands/onexplayer/oxp3/current/v318-input/persistent-launch.py,brands/onexplayer/oxp3/current/v318-input/controller-input.service.conf,brands/onexplayer/oxp3/current/v318-input/controller-input.target.conf,brands/onexplayer/oxp3/current/v318-input/controller-input-legacy-steam.conf,brands/onexplayer/oxp3/current/v318-input/model-install.json,brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,brands/onexplayer/oxp3/current/v318-input/MODEL-TEST.md,brands/onexplayer/oxp3/current/v318-input/build-toon-model.py
+    sources[9]: brands/onexplayer/oxp3/current/v318-input/pointer-passthrough.py,brands/onexplayer/oxp3/current/v318-input/persistent-launch.py,brands/onexplayer/oxp3/current/v318-input/controller-input.service.conf,brands/onexplayer/oxp3/current/v318-input/controller-input.target.conf,brands/onexplayer/oxp3/current/v318-input/controller-input-legacy-steam.conf,brands/onexplayer/oxp3/current/v318-input/model-install.json,brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,brands/onexplayer/oxp3/current/v318-input/MODEL-TEST.md,brands/onexplayer/oxp3/current/v318-input/build-toon-model.py
     status: external_locked_runtime
-    notes: 默认安装并在每次开机加载。驱动启动失败时回退到原系统驱动。
+    notes: 默认安装，开机加载新版手柄驱动并将键鼠模式鼠标直通系统。驱动启动失败时回退到原系统驱动。
   - id: multifunction
     name: 多功能键映射为 R5
     recommendation: recommended
@@ -271,7 +271,7 @@ build:
   complete: true
   missing: []
   materials[7]{scope,lock,sha256}:
-    model,adaptations/brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,363b470bf6c2b06c97ca9df4eb149070cc9cabdc3e6a65d7997f8a7b21668890
+    model,adaptations/brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,79f4d8cededd164bede6415e2304a13dc07d6a3f8aeeff80595e90b3dfa9821b
     common,adaptations/source-lock.json,b57fe2a5c69d0d5e41ba5a9710c0310eedc4a8b2d8b5048bbfb3a429e9aea9fa
     brand,adaptations/current-source-lock.json,d987dc428d39eaf250e1f94b267d7b213533bbfaa301e05cb54a85ff0869b827
     model,adaptations/upstream-source-lock.json,099e3f4510db935acbc8fef45bb36296541a78d934050dd66051164b1569fcdc
@@ -299,7 +299,7 @@ package:
   inherited_components[2]: "oxp3:legacy-adaptation","oxp3:microphone"
   inherited_legacy_capabilities[28]: "oxp3:slot-switch","oxp3:partition-mount","oxp3:refind","oxp3:opti2xmx","oxp3:gamescope-env","oxp3:flathub-ustc","oxp3:hdr","oxp3:desktop-hdr","oxp3:keyboard","oxp3:input","oxp3:multifunction","oxp3:gyro","oxp3:xe-dsb","oxp3:gm7-resume","oxp3:split-lock","oxp3:wifi","oxp3:manager","oxp3:native-tdp","oxp3:overlay","oxp3:fan-driver","oxp3:oxp3-fan","oxp3:oxp3-cpu","oxp3:charging","oxp3:oxp3-light","oxp3:legacy-runtime","oxp3:windows-reboot","oxp3:decky","oxp3:waydroid"
   definitions[3]{id,source,lock,sha256}:
-    "oxp3:controller-input",adaptations/brands/onexplayer/oxp3/current/v318-input/model-install.json,adaptations/brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,363b470bf6c2b06c97ca9df4eb149070cc9cabdc3e6a65d7997f8a7b21668890
+    "oxp3:controller-input",adaptations/brands/onexplayer/oxp3/current/v318-input/model-install.json,adaptations/brands/onexplayer/oxp3/current/v318-input/model-package-lock.json,79f4d8cededd164bede6415e2304a13dc07d6a3f8aeeff80595e90b3dfa9821b
     "oxp3:speaker-route",adaptations/brands/onexplayer/oxp3/current/upstream-20261029/install.json,adaptations/upstream-source-lock.json,099e3f4510db935acbc8fef45bb36296541a78d934050dd66051164b1569fcdc
     "oxp3:xevmafix",adaptations/brands/onexplayer/oxp3/current/xevma-20261029/install.json,adaptations/upstream-source-lock.json,099e3f4510db935acbc8fef45bb36296541a78d934050dd66051164b1569fcdc
 runtime:

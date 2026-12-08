@@ -196,6 +196,7 @@
         "input"
       ],
       "sources": [
+        "brands/onexplayer/oxp3/current/v318-input/pointer-passthrough.py",
         "brands/onexplayer/oxp3/current/v318-input/persistent-launch.py",
         "brands/onexplayer/oxp3/current/v318-input/controller-input.service.conf",
         "brands/onexplayer/oxp3/current/v318-input/controller-input.target.conf",
@@ -206,7 +207,7 @@
         "brands/onexplayer/oxp3/current/v318-input/build-toon-model.py"
       ],
       "status": "external_locked_runtime",
-      "notes": "默认安装并在每次开机加载。驱动启动失败时回退到原系统驱动。"
+      "notes": "默认安装，开机加载新版手柄驱动并将键鼠模式鼠标直通系统。驱动启动失败时回退到原系统驱动。"
     },
     {
       "id": "multifunction",

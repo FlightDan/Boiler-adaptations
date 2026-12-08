@@ -445,8 +445,8 @@
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/build-toon-model.py",
-      "size": 9005,
-      "sha256": "98e9d2818d77870393839209140f6d7452e7b7cff4305be81c0da014ab04480e"
+      "size": 9079,
+      "sha256": "df52c35d9d49ed9e622cfc656ea28e5518fc13d57b4ff4173763b5723a818b3f"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/build.py",
@@ -465,8 +465,8 @@
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/controller-input.service.conf",
-      "size": 152,
-      "sha256": "5b9c0bcc54bf33dd4eb7042e012b843ca36ca31052fb8b9136161d4c3a6b6d8f"
+      "size": 250,
+      "sha256": "b378f6ee3b4527aab799d0bcfd038a635ce0d310503712ce20e6cba3db0d2f29"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/controller-input.target.conf",
@@ -495,18 +495,23 @@
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/model-install.json",
-      "size": 5759,
-      "sha256": "b0073230a1fa560d3581d8f5bc75d57758a1c5f792746c99768ac1f32009a9b8"
+      "size": 6053,
+      "sha256": "cde972f13547d0eadaa363623448409e72a92d717c70c9877861eff237663953"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/model-package-lock.json",
-      "size": 5330,
-      "sha256": "363b470bf6c2b06c97ca9df4eb149070cc9cabdc3e6a65d7997f8a7b21668890"
+      "size": 5629,
+      "sha256": "79f4d8cededd164bede6415e2304a13dc07d6a3f8aeeff80595e90b3dfa9821b"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/persistent-launch.py",
       "size": 5508,
       "sha256": "10d7919cfda6478090043fbc758b10606e37897a2965ee5296bb669fbab1cbd8"
+    },
+    {
+      "path": "brands/onexplayer/oxp3/current/v318-input/pointer-passthrough.py",
+      "size": 1937,
+      "sha256": "178c7f5fd7bff8c5b5fe8fee3b9d6c993d0626ea8d33e2dd74298ae85fae83a3"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/source.json",
@@ -547,6 +552,11 @@
       "path": "brands/onexplayer/oxp3/current/v318-input/test_persistent_launch.py",
       "size": 5885,
       "sha256": "3cc2edec3f869694093760e2916791a37ae2a0e83b4d842057b40d58b87e6e25"
+    },
+    {
+      "path": "brands/onexplayer/oxp3/current/v318-input/test_pointer_passthrough.py",
+      "size": 1927,
+      "sha256": "f397a1a34896b0730f0c4c381d1fc4e49d788d85da24d18eeb692f72ca9af51d"
     },
     {
       "path": "brands/onexplayer/oxp3/current/v318-input/test_steam_keyboard.py",
@@ -610,13 +620,13 @@
     },
     {
       "path": "brands/onexplayer/oxp3/manifest.json",
-      "size": 18304,
-      "sha256": "6ffd724d3842bf034796e81a1d114b64104a6004b51877c4a2475f1454ef4c1c"
+      "size": 18425,
+      "sha256": "7dd2b7beac9d32cd69fce56741756a5bb3380970e2a731787a60221a87f719a2"
     },
     {
       "path": "brands/onexplayer/oxp3/model.md",
-      "size": 7809,
-      "sha256": "04fcf20a3dc5f885e380650944d61a52d2a530f7508a8097203aa906e2b8b851"
+      "size": 7854,
+      "sha256": "cafaa77a17e8633f57b2f596b3660ae52ba778a913dd4683de056eb4d36c4afb"
     },
     {
       "path": "brands/onexplayer/oxp3/scripts/autoflatpaks-compat/README.txt",
@@ -1985,8 +1995,8 @@
     },
     {
       "path": "devices/onexplayer/oxp3.toon",
-      "size": 24940,
-      "sha256": "cd2f1f69419b0d1c111056964cb861f0dab4b738711ac0d02eb29a295f07b51b"
+      "size": 25050,
+      "sha256": "a3954e19a2c201f0ed8ac2c823d16b500f4bc2bab7eb2c353b3f032f4839ee02"
     },
     {
       "path": "devices/onexplayer/x2-mini.toon",
@@ -2162,6 +2172,11 @@
       "path": "records/migrations/oxp3-input-boot-test-20261208.md",
       "size": 863,
       "sha256": "91d7b1459f3282a6d7d236a9769b3fa943f46e01cb7fd0c027c2b14b480b55c0"
+    },
+    {
+      "path": "records/migrations/oxp3-pointer-passthrough-20261209.md",
+      "size": 503,
+      "sha256": "d26d49ee7b016337e78198264d761c2c13e260d3b03cf2b0a93a2339f97a665c"
     },
     {
       "path": "records/migrations/oxp3-v318-input-20261202.md",
