@@ -1,0 +1,10 @@
+[Unit]
+Description=Recheck OXP3 Steam dashboard keyboard compatibility
+
+[Timer]
+OnStartupSec=30s
+OnUnitActiveSec=2min
+Unit=boiler-oxp3-steam-keyboard.service
+
+[Install]
+WantedBy=default.target

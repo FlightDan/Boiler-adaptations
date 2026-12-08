@@ -1,0 +1,8 @@
+[Unit]
+Description=Apply OXP3 Steam dashboard keyboard compatibility
+ConditionUser=deck
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /var/lib/boiler-oxp3-v318-osk/steam-keyboard.py apply
+SuccessExitStatus=2

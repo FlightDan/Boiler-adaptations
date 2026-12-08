@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bundle='@BUNDLE@'
+archive_sha256='@ARCHIVE_SHA256@'
+manifest_sha256='@MANIFEST_SHA256@'
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+
+run_manager() {
+    local archive="$script_dir/$bundle.tar.gz"
+    if [[ ! -f "$archive" ]]; then
+        printf '找不到 %s.tar.gz，请把它和脚本放在同一目录。\n' "$bundle" >&2
+        return 1
+    fi
+    stage=$(mktemp -d -t boiler-oxp3-input.XXXXXXXX)
+    trap 'rm -rf -- "$stage"' EXIT
+    cp -- "$archive" "$stage/$bundle.tar.gz"
+    cd -- "$stage"
+    printf '%s  %s\n' "$archive_sha256" "$bundle.tar.gz" | sha256sum -c --strict -
+    tar -xzf "$bundle.tar.gz"
+    cd -- "$bundle"
+    sha256sum -c --strict --quiet FILES.sha256
+    if (( EUID == 0 )); then
+        /usr/bin/python3 -I -B "$PWD/boot-test.py" "$@"
+    else
+        sudo -- /usr/bin/python3 -I -B "$PWD/boot-test.py" "$@"
+    fi
+}
+
+choose() {
+    case "$1" in
+        1) run_manager install "$manifest_sha256" ;;
+        2) run_manager remove ;;
+        3) run_manager status ;;
+        *) printf '请输入 1、2 或 3。\n' >&2; return 2 ;;
+    esac
+}
+
+if (( $# != 0 )); then
+    [[ $# == 1 ]] || exit 2
+    choose "$1"
+    exit
+fi
+printf '\nONEXPLAYER 3 SteamOS 输入适配启动排查包\n\n'
+printf '  1  安装（仅当前开机）\n  2  卸载或撤回已识别的旧版安装\n  3  查看状态\n\n'
+while IFS= read -r -p '请选择 [1/2/3]：' choice; do
+    case "$choice" in
+        1|2|3) choose "$choice"; exit ;;
+        *) printf '请输入 1、2 或 3。\n' ;;
+    esac
+done

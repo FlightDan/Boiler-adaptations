@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch Steam UI updates for OXP3 keyboard compatibility
+
+[Path]
+PathChanged=%h/.local/share/Steam/steamui/sp.js
+PathChanged=%h/.local/share/Steam/steamui
+Unit=boiler-oxp3-steam-keyboard.service
+
+[Install]
+WantedBy=default.target

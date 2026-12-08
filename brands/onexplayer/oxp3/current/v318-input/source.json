@@ -1,0 +1,16 @@
+{
+  "upstream": {
+    "repository": "ShadowBlip/InputPlumber",
+    "tag": "v0.78.0",
+    "commit": "082f67fba6aaff88441abdc482ae76b711ad2885",
+    "url": "https://codeload.github.com/ShadowBlip/InputPlumber/tar.gz/refs/tags/v0.78.0",
+    "size": 434387,
+    "sha256": "65ad2d2b4a26a09c62c791406a5f413c329207e98d6f7785966ad772e153b4c6",
+    "license": "GPL-3.0-or-later"
+  },
+  "gyro_patch": {
+    "path": "common/sensors/bosch/bmi260/gyro/sources/inputplumber-0.78.0-oxp3-gyro.patch",
+    "size": 31057,
+    "sha256": "e1fd31a17aaacb4bb35b1158dae4471f0ea74f21861ef581ac9985bba9d1bc2d"
+  }
+}

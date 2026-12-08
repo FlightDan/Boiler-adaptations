@@ -1,0 +1,1372 @@
+diff --git a/src/drivers/oxp_hid/driver.rs b/src/drivers/oxp_hid/driver.rs
+index a5f2cf8fab3f6c90dbac869829cd3ae7687fd51c..2b7119f4511c5eabc58fbb979bc9e52d8f9ed223 100644
+--- a/src/drivers/oxp_hid/driver.rs
++++ b/src/drivers/oxp_hid/driver.rs
+@@ -1,10 +1,13 @@
++use super::hardware::{has_v318_receiver, is_v318_model};
+ use std::error::Error;
+ use std::ffi::CString;
++use std::collections::VecDeque;
++use std::time::{Duration, Instant};
+ 
+ use hidapi::HidDevice;
+ use packed_struct::prelude::*;
+ 
+-use super::event::{BinaryInput, ButtonEvent, Event};
++use super::event::{BinaryInput, ButtonEvent, Chord, Event};
+ use super::hid_report::{ButtonId, InputDataReport};
+ 
+ pub const VID: u16 = 0x1a86;
+@@ -22,6 +25,9 @@ const CMD_BUTTON: u8 = 0xB2;
+ pub struct Driver {
+     device: HidDevice,
+     btn_state: [bool; 0x25],
++    v318: Option<V318>,
++    device_path: String,
++    receiver_confirmed: bool,
+ }
+ 
+ /// Format first N bytes of a buffer as hex string for logging.
+@@ -52,11 +58,27 @@ impl Driver {
+         Ok(Self {
+             device,
+             btn_state: [false; 0x25],
++            v318: if info.interface_number() == IID && is_v318_model() {
++                Some(V318::default())
++            } else {
++                None
++            },
++            device_path: path,
++            receiver_confirmed: false,
+         })
+     }
+ 
++    pub fn has_v318_capabilities(&self) -> bool {
++        self.v318.is_some()
++    }
++
+     /// Poll the device and read input reports
+     pub fn poll(&mut self) -> Result<Vec<Event>, Box<dyn Error + Send + Sync>> {
++        if let Some(v318) = self.v318.as_mut() {
++            if let Some(events) = v318.drain(Instant::now()) {
++                return Ok(events);
++            }
++        }
+         let mut buf = [0u8; PACKET_SIZE];
+         let bytes_read = self.device.read_timeout(&mut buf[..], HID_TIMEOUT)?;
+ 
+@@ -72,6 +94,20 @@ impl Driver {
+             return Ok(Vec::new());
+         }
+ 
++        if buf[0] == 0xBA {
++            if self.v318.is_none() {
++                return Ok(Vec::new());
++            }
++            let accepted = accept_ba(&mut self.receiver_confirmed, &buf, || {
++                has_v318_receiver(&self.device_path)
++            });
++            return Ok(if accepted {
++                self.v318.as_mut().unwrap().report(&buf, Instant::now())
++            } else {
++                Vec::new()
++            });
++        }
++
+         // Pre-filter before unpack: check frame markers and CID using raw
+         // bytes to avoid PackingError from enum fields in non-button packets
+         // (e.g. B3/B4/B8 ACKs from the kernel hid-oxp driver).
+@@ -89,45 +125,312 @@ impl Driver {
+             return Ok(Vec::new());
+         }
+ 
+-        let report = match InputDataReport::unpack(&buf) {
+-            Ok(r) => r,
+-            Err(e) => {
+-                log::warn!(
+-                    "OXP HID: failed to parse B2 report: {e}: [{}]",
+-                    hex_prefix(&buf, 16)
+-                );
+-                return Ok(Vec::new());
+-            }
+-        };
++        Ok(decode_b2(&buf, &mut self.btn_state))
++    }
++}
+ 
+-        let btn = report.btn;
+-        let pressed = report.press_state == 1;
++fn decode_b2(buf: &[u8; PACKET_SIZE], btn_state: &mut [bool; 0x25]) -> Vec<Event> {
++    let report = match InputDataReport::unpack(buf) {
++        Ok(r) => r,
++        Err(e) => {
++            log::warn!(
++                "OXP HID: failed to parse B2 report: {e}: [{}]",
++                hex_prefix(buf, 16)
++            );
++            return Vec::new();
++        }
++    };
+ 
+-        // Debounce: skip if state is unchanged
+-        if let Some(prev) = self.btn_state.get_mut(btn.to_primitive() as usize) {
+-            if *prev == pressed {
+-                return Ok(Vec::new());
++    let btn = report.btn;
++    let pressed = report.press_state == 1;
++
++    // Debounce: skip if state is unchanged
++    if let Some(prev) = btn_state.get_mut(btn.to_primitive() as usize) {
++        if *prev == pressed {
++            return Vec::new();
++        }
++        *prev = pressed;
++    }
++
++    let event = match btn {
++        ButtonId::M1 => ButtonEvent::M1(BinaryInput { pressed }),
++        ButtonId::M2 => ButtonEvent::M2(BinaryInput { pressed }),
++        ButtonId::Keyboard => ButtonEvent::Keyboard(BinaryInput { pressed }),
++        ButtonId::Guide => ButtonEvent::Guide(BinaryInput { pressed }),
++        _ => return Vec::new(),
++    };
++
++    log::debug!(
++        "OXP HID: btn=0x{:02x} {} (type=0x{:02x} flag=0x{:02x} func=0x{:02x})",
++        btn.to_primitive(),
++        if pressed { "PRESSED" } else { "RELEASED" },
++        report.pkt_type,
++        report.flag,
++        report.func_code,
++    );
++
++    vec![Event::Button(event)]
++}
++
++fn accept_ba(
++    confirmed: &mut bool,
++    buf: &[u8; PACKET_SIZE],
++    find_receiver: impl FnOnce() -> bool,
++) -> bool {
++    if !valid_ba(buf) {
++        return false;
++    }
++    if !*confirmed {
++        *confirmed = find_receiver();
++    }
++    *confirmed
++}
++
++fn valid_ba(buf: &[u8; PACKET_SIZE]) -> bool {
++    buf[..4] == [0xba, 0x3f, 1, 1]
++        && matches!(buf[4], 2 | 3)
++        && matches!(buf[5], 1 | 2)
++        && buf[6..62].iter().all(|b| *b == 0)
++        && buf[62..] == [0x3f, 0xba]
++}
++
++const MIN_PULSE: Duration = Duration::from_millis(120);
++const PULSE_GAP: Duration = Duration::from_millis(10);
++const LONG_HOLD: Duration = Duration::from_millis(1500);
++
++#[derive(Default)]
++struct V318 {
++    keyboard_down: Option<Instant>,
++    console_down: bool,
++    pending: VecDeque<Duration>,
++    release_at: Option<Instant>,
++    next_press_at: Option<Instant>,
++}
++
++impl V318 {
++    fn drain(&mut self, now: Instant) -> Option<Vec<Event>> {
++        if let Some(deadline) = self.release_at {
++            if now >= deadline {
++                self.release_at = None;
++                self.next_press_at = Some(now + PULSE_GAP);
++                return Some(vec![Event::Chord(Chord::Keyboard, false)]);
++            }
++            return None;
++        }
++        if self.next_press_at.is_some_and(|deadline| now < deadline) {
++            return None;
++        }
++        if let Some(duration) = self.pending.pop_front() {
++            self.next_press_at = None;
++            self.release_at = Some(now + duration);
++            return Some(vec![Event::Chord(Chord::Keyboard, true)]);
++        }
++        None
++    }
++
++    fn report(&mut self, buf: &[u8; PACKET_SIZE], now: Instant) -> Vec<Event> {
++        match (buf[4], buf[5]) {
++            (3, state) => {
++                let pressed = state == 1;
++                if self.console_down == pressed { return vec![]; }
++                self.console_down = pressed;
++                vec![Event::Chord(Chord::Console, pressed)]
++            }
++            (2, 1) => {
++                // Keep the first down time across duplicate frames. After a long
++                // hold with no release, a fresh down rearms the next short press.
++                if self
++                    .keyboard_down
++                    .is_some_and(|start| now.duration_since(start) <= LONG_HOLD)
++                {
++                    return vec![];
++                }
++                self.keyboard_down = Some(now);
++                vec![]
+             }
+-            *prev = pressed;
++            (2, 2) => {
++                // A valid short-press release is the only BA02 action edge.
++                let Some(start) = self.keyboard_down.take() else {
++                    return vec![];
++                };
++                if now.duration_since(start) > LONG_HOLD {
++                    return vec![];
++                }
++                self.pending.push_back(MIN_PULSE);
++                self.drain(now).unwrap_or_default()
++            }
++            _ => vec![],
+         }
++    }
++}
+ 
+-        let event = match btn {
+-            ButtonId::M1 => ButtonEvent::M1(BinaryInput { pressed }),
+-            ButtonId::M2 => ButtonEvent::M2(BinaryInput { pressed }),
+-            ButtonId::Keyboard => ButtonEvent::Keyboard(BinaryInput { pressed }),
+-            ButtonId::Guide => ButtonEvent::Guide(BinaryInput { pressed }),
+-            _ => return Ok(Vec::new()),
+-        };
++#[cfg(test)]
++mod v318_tests {
++    use super::super::hardware::{dmi_matches, receiver_id};
++    use super::*;
+ 
+-        log::debug!(
+-            "OXP HID: btn=0x{:02x} {} (type=0x{:02x} flag=0x{:02x} func=0x{:02x})",
+-            btn.to_primitive(),
+-            if pressed { "PRESSED" } else { "RELEASED" },
+-            report.pkt_type,
+-            report.flag,
+-            report.func_code,
+-        );
++    fn frame(kind: u8, state: u8) -> [u8; 64] {
++        let mut b = [0; 64];
++        b[..6].copy_from_slice(&[0xba, 0x3f, 1, 1, kind, state]);
++        b[62..].copy_from_slice(&[0x3f, 0xba]);
++        b
++    }
++
++    #[test]
++    fn keyboard_short_press_pulses_only_on_release() {
++        let mut v = V318::default();
++        let t = Instant::now();
++        let at = |ms| t + Duration::from_millis(ms);
++        assert!(v.report(&frame(2, 1), at(0)).is_empty());
++        assert!(v.report(&frame(2, 1), at(10)).is_empty());
++        assert_eq!(v.keyboard_down, Some(at(0)));
++        assert!(v.drain(at(39)).is_none());
++        assert_eq!(v.report(&frame(2, 2), at(40)), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert!(v.drain(at(159)).is_none());
++        assert_eq!(v.drain(at(160)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++        assert!(v.report(&frame(2, 2), at(170)).is_empty());
++    }
+ 
+-        Ok(vec![Event::Button(event)])
++    #[test]
++    fn second_short_press_queues_behind_the_first_pulse() {
++        let mut v = V318::default();
++        let t = Instant::now();
++        let at = |ms| t + Duration::from_millis(ms);
++        assert!(v.report(&frame(2, 1), at(0)).is_empty());
++        assert_eq!(v.report(&frame(2, 2), at(20)), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert!(v.report(&frame(2, 1), at(30)).is_empty());
++        assert!(v.report(&frame(2, 2), at(40)).is_empty());
++        assert_eq!(v.drain(at(140)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++        assert!(v.drain(at(149)).is_none());
++        assert_eq!(v.drain(at(150)), Some(vec![Event::Chord(Chord::Keyboard, true)]));
++        assert!(v.drain(at(269)).is_none());
++        assert_eq!(v.drain(at(270)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++    }
++
++    #[test]
++    fn short_release_boundary_is_1500ms_and_late_release_is_silent() {
++        let mut exact = V318::default();
++        let t = Instant::now();
++        let at = |ms| t + Duration::from_millis(ms);
++        assert!(exact.report(&frame(2, 1), at(0)).is_empty());
++        assert!(exact.report(&frame(2, 1), at(1499)).is_empty());
++        assert_eq!(exact.keyboard_down, Some(at(0)));
++        assert_eq!(exact.report(&frame(2, 2), at(1500)), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert_eq!(exact.drain(at(1620)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++
++        let mut late = V318::default();
++        assert!(late.report(&frame(2, 1), at(0)).is_empty());
++        assert!(late.report(&frame(2, 1), at(500)).is_empty());
++        assert!(late.report(&frame(2, 2), at(1501)).is_empty());
++        assert!(late.drain(at(1501)).is_none());
++        assert!(late.report(&frame(2, 1), at(1600)).is_empty());
++        assert_eq!(late.report(&frame(2, 2), at(1700)), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert_eq!(late.drain(at(1820)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++    }
++
++    #[test]
++    fn long_hold_without_up_is_silent_and_next_short_press_fires() {
++        let mut v = V318::default();
++        let t = Instant::now();
++        let at = |ms| t + Duration::from_millis(ms);
++        assert!(v.report(&frame(2, 1), at(0)).is_empty());
++        assert!(v.report(&frame(2, 1), at(1000)).is_empty());
++        assert!(v.drain(at(1200)).is_none());
++        assert!(v.report(&frame(2, 1), at(1500)).is_empty());
++        assert_eq!(v.keyboard_down, Some(at(0)));
++        assert!(v.drain(at(1600)).is_none());
++        assert!(v.report(&frame(2, 1), at(2000)).is_empty());
++        assert!(v.drain(at(2000)).is_none());
++        assert_eq!(v.report(&frame(2, 2), at(2050)), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert_eq!(v.drain(at(2170)), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++    }
++
++    #[test]
++    fn console_is_independent_during_keyboard_pulse() {
++        let mut v = V318::default();
++        let t = Instant::now();
++        assert_eq!(v.report(&frame(3, 1), t), vec![Event::Chord(Chord::Console, true)]);
++        assert!(v.report(&frame(3, 1), t).is_empty());
++        assert!(v.report(&frame(2, 1), t).is_empty());
++        assert_eq!(v.report(&frame(2, 2), t), vec![Event::Chord(Chord::Keyboard, true)]);
++        assert_eq!(v.report(&frame(3, 2), t), vec![Event::Chord(Chord::Console, false)]);
++        assert_eq!(v.drain(t + MIN_PULSE), Some(vec![Event::Chord(Chord::Keyboard, false)]));
++    }
++
++    #[test]
++    fn real_framing_and_receiver_gate() {
++        assert!(valid_ba(&frame(2, 1)));
++        let mut bad = frame(3, 1);
++        bad[6] = 1;
++        assert!(!valid_ba(&bad));
++        bad = frame(3, 1);
++        bad[63] = 0;
++        assert!(!valid_ba(&bad));
++        bad = frame(3, 1);
++        bad[0] = 0xb2;
++        assert!(!valid_ba(&bad));
++        assert!(dmi_matches("ONE-NETBOOK", "ONEXPLAYER 3"));
++        assert!(dmi_matches("ONE-NETBOOK", "ONEXPLAYER X2 Mini"));
++        assert!(dmi_matches("ONE-NETBOOK", "ONEXPLAYER X2Mini"));
++        assert!(!dmi_matches("ONE-NETBOOK", "ONEXPLAYER 2"));
++        assert!(!dmi_matches("ONE-NETBOOK", "ONEXPLAYER X2"));
++        assert!(!dmi_matches("ONE-NETBOOK", "ONEXPLAYER X2 Mini Pro"));
++        assert!(!dmi_matches("OTHER", "ONEXPLAYER X2 Mini"));
++        assert!(receiver_id("045e", "028e", "0318"));
++        assert!(!receiver_id("045e", "028e", "0317"));
++        assert!(!receiver_id("0000", "028e", "0318"));
++    }
++
++    #[test]
++    fn receiver_cold_plug_retries_only_on_valid_frame_and_caches_success() {
++        let mut confirmed = false;
++        let mut checks = 0;
++        let mut bad = frame(2, 1);
++        bad[6] = 1;
++        assert!(!accept_ba(&mut confirmed, &bad, || {
++            checks += 1;
++            true
++        }));
++        assert_eq!(checks, 0);
++        assert!(!accept_ba(&mut confirmed, &frame(2, 1), || {
++            checks += 1;
++            false
++        }));
++        assert!(accept_ba(&mut confirmed, &frame(2, 1), || {
++            checks += 1;
++            true
++        }));
++        assert!(accept_ba(&mut confirmed, &frame(2, 2), || {
++            checks += 1;
++            false
++        }));
++        assert_eq!(checks, 2);
++    }
++
++    #[test]
++    fn legacy_b2_press_release_and_debounce() {
++        let mut b = [0u8; 64];
++        b[0] = 0xb2;
++        b[1] = 0x3f;
++        b[2] = 1;
++        b[6] = 0x22;
++        b[12] = 1;
++        b[62] = 0x3f;
++        b[63] = 0xb2;
++        let mut state = [false; 0x25];
++        assert_eq!(
++            decode_b2(&b, &mut state),
++            vec![Event::Button(ButtonEvent::M1(BinaryInput {
++                pressed: true
++            }))]
++        );
++        assert!(decode_b2(&b, &mut state).is_empty());
++        b[12] = 0;
++        assert_eq!(
++            decode_b2(&b, &mut state),
++            vec![Event::Button(ButtonEvent::M1(BinaryInput {
++                pressed: false
++            }))]
++        );
+     }
+ }
+diff --git a/src/drivers/oxp_hid/event.rs b/src/drivers/oxp_hid/event.rs
+index 6bc219d7385c4db3b77cec13bf6c360e9601aa98..75fa78efdf5c864f9cdcab5182e33a8cd4c8571d 100644
+--- a/src/drivers/oxp_hid/event.rs
++++ b/src/drivers/oxp_hid/event.rs
+@@ -1,11 +1,12 @@
+ /// Events that can be emitted by the OXP HID driver
+-#[derive(Clone, Debug)]
++#[derive(Clone, Debug, PartialEq)]
+ pub enum Event {
+     Button(ButtonEvent),
++    Chord(Chord, bool),
+ }
+ 
+ /// Binary input contains either pressed or unpressed
+-#[derive(Clone, Debug)]
++#[derive(Clone, Debug, PartialEq)]
+ pub struct BinaryInput {
+     pub pressed: bool,
+ }
+@@ -13,7 +14,7 @@ pub struct BinaryInput {
+ /// Button events from vendor HID report mode.
+ /// Only extra buttons (M1/M2/Keyboard/Guide) are reported — standard gamepad
+ /// buttons come through the Xbox gamepad's own evdev device.
+-#[derive(Clone, Debug)]
++#[derive(Clone, Debug, PartialEq)]
+ pub enum ButtonEvent {
+     /// M1 back paddle
+     M1(BinaryInput),
+@@ -24,3 +25,9 @@ pub enum ButtonEvent {
+     /// Guide/Home button
+     Guide(BinaryInput),
+ }
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum Chord {
++    Keyboard,
++    Console,
++}
+diff --git a/src/drivers/oxp_hid/hardware.rs b/src/drivers/oxp_hid/hardware.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c5bbd3b159396f37e0077ebca96f56f8b6c54418
+--- /dev/null
++++ b/src/drivers/oxp_hid/hardware.rs
+@@ -0,0 +1,90 @@
++use std::{
++    fs,
++    path::{Path, PathBuf},
++};
++
++pub(super) fn dmi_matches(vendor: &str, model: &str) -> bool {
++    vendor == "ONE-NETBOOK"
++        && matches!(
++            model,
++            "ONEXPLAYER 3" | "ONEXPLAYER X2 Mini" | "ONEXPLAYER X2Mini"
++        )
++}
++pub(crate) fn is_v318_model() -> bool {
++    let dmi = Path::new("/sys/class/dmi/id");
++    dmi_matches(&read(dmi, "sys_vendor"), &read(dmi, "product_name"))
++}
++fn read(path: &Path, name: &str) -> String {
++    fs::read_to_string(path.join(name))
++        .unwrap_or_default()
++        .trim()
++        .to_owned()
++}
++pub(super) fn receiver_id(vid: &str, pid: &str, revision: &str) -> bool {
++    vid == "045e" && pid == "028e" && revision == "0318"
++}
++pub(crate) fn mcu_keyboard_id(vid: &str, pid: &str, interface: &str) -> bool {
++    vid == "1a86" && pid == "fe00" && interface == "00"
++}
++fn host(path: &Path) -> Option<PathBuf> {
++    path.ancestors()
++        .find(|p| {
++            p.file_name()
++                .and_then(|n| n.to_str())
++                .and_then(|n| n.strip_prefix("usb"))
++                .is_some_and(|n| !n.is_empty() && n.bytes().all(|c| c.is_ascii_digit()))
++        })
++        .and_then(Path::parent)
++        .map(Path::to_path_buf)
++}
++#[derive(Clone, Debug)]
++pub(crate) enum InputPort {
++    McuKeyboard(PathBuf),
++    Receiver(PathBuf),
++}
++pub(crate) fn input_port(syspath: &str) -> Option<InputPort> {
++    if !is_v318_model() {
++        return None;
++    }
++    let path = fs::canonicalize(syspath).ok()?;
++    let usb = path.ancestors().find(|p| p.join("idVendor").exists())?;
++    let vid = read(usb, "idVendor");
++    let pid = read(usb, "idProduct");
++    if receiver_id(&vid, &pid, &read(usb, "bcdDevice")) {
++        return Some(InputPort::Receiver(host(&path)?));
++    }
++    let interface = path
++        .ancestors()
++        .find(|p| p.join("bInterfaceNumber").exists())?;
++    mcu_keyboard_id(&vid, &pid, &read(interface, "bInterfaceNumber"))
++        .then(|| host(&path))
++        .flatten()
++        .map(InputPort::McuKeyboard)
++}
++pub(super) fn has_v318_receiver(hidraw: &str) -> bool {
++    let Some(name) = Path::new(hidraw).file_name() else {
++        return false;
++    };
++    let Ok(path) = fs::canonicalize(Path::new("/sys/class/hidraw").join(name).join("device"))
++    else {
++        return false;
++    };
++    let Some(source_host) = host(&path) else {
++        return false;
++    };
++    let Ok(devices) = fs::read_dir("/sys/bus/usb/devices") else {
++        return false;
++    };
++    devices.flatten().any(|entry| {
++        let p = entry.path();
++        receiver_id(
++            &read(&p, "idVendor"),
++            &read(&p, "idProduct"),
++            &read(&p, "bcdDevice"),
++        ) && fs::canonicalize(&p)
++            .ok()
++            .and_then(|path| host(&path))
++            .as_ref()
++            == Some(&source_host)
++    })
++}
+diff --git a/src/drivers/oxp_hid/mod.rs b/src/drivers/oxp_hid/mod.rs
+index ee1b19b80bc9b82b9bb959f809f3065fd0663e54..d4473f35a9d6dcc66923da653f3c89a887cad0bd 100644
+--- a/src/drivers/oxp_hid/mod.rs
++++ b/src/drivers/oxp_hid/mod.rs
+@@ -1,3 +1,4 @@
+ pub mod driver;
+ pub mod event;
++pub(crate) mod hardware;
+ pub mod hid_report;
+diff --git a/src/input/composite_device/mod.rs b/src/input/composite_device/mod.rs
+index fd2fdd78cf79464d802fdbc83d779dd880d68d49..cceb73fab273e4c63840ac0d7b9c41a4466b3bd9 100644
+--- a/src/input/composite_device/mod.rs
++++ b/src/input/composite_device/mod.rs
+@@ -1,5 +1,6 @@
+ pub mod client;
+ pub mod command;
++mod oxp3_arrow;
+ pub mod targets;
+ 
+ use std::{
+@@ -127,6 +128,7 @@ pub struct CompositeDevice {
+     /// HashSet of source devices that are blocked from passing their input events to target
+     /// events.
+     source_devices_blocked: HashSet<String>,
++    oxp3_arrow_sources: oxp3_arrow::Ports,
+     /// Physical device path for source devices. E.g. ["/dev/input/event0"]
+     source_device_paths: Vec<String>,
+     /// All currently running source device threads
+@@ -165,6 +167,50 @@ pub struct CompositeDevice {
+     exclusive_inputs: HashMap<Capability, Capability>,
+ }
+ 
++// Resolve an indivisible OEM action using the user's V1 chord mapping.
++// Only absence of a map permits the device's default target.
++fn resolve_source_chord(
++    map: Option<&CapabilityMapConfig>,
++    chord: &[Capability],
++    fallback: Capability,
++) -> Option<Capability> {
++    match map {
++        None => Some(fallback),
++        Some(CapabilityMapConfig::V1(config)) => config.mapping.iter().find_map(|mapping| {
++            if mapping.source_events.len() != chord.len() {
++                return None;
++            }
++            let source: Vec<Capability> = mapping
++                .source_events
++                .iter()
++                .cloned()
++                .map(Into::into)
++                .collect();
++            if !source.iter().all(|cap| chord.contains(cap)) {
++                return None;
++            }
++            let target: Capability = mapping.target_event.clone().into();
++            (target != Capability::NotImplemented).then_some(target)
++        }),
++        Some(CapabilityMapConfig::V2(_)) => None,
++    }
++}
++
++// The V318 HID source-chord producer is limited to BA02 Keyboard and BA03 Console.
++// BA02 must always reach the Deck's native Keyboard target, regardless of the
++// legacy Ctrl+Meta+O mapping retained for physical keyboard input.
++fn resolve_v318_oem_chord(
++    map: Option<&CapabilityMapConfig>,
++    chord: &[Capability],
++    fallback: Capability,
++) -> Option<Capability> {
++    if fallback == Capability::Gamepad(Gamepad::Button(GamepadButton::Keyboard)) {
++        Some(fallback)
++    } else {
++        resolve_source_chord(map, chord, fallback)
++    }
++}
++
+ impl CompositeDevice {
+     pub fn new(
+         conn: Connection,
+@@ -201,6 +247,7 @@ impl CompositeDevice {
+             source_devices_discovered: Vec::new(),
+             source_devices_to_hide: Vec::new(),
+             source_devices_blocked: HashSet::new(),
++            oxp3_arrow_sources: oxp3_arrow::Ports::default(),
+             source_device_paths: Vec::new(),
+             source_device_tasks: JoinSet::new(),
+             source_device_persistent_ids: HashMap::new(),
+@@ -725,6 +772,32 @@ impl CompositeDevice {
+             return Ok(());
+         }
+ 
++        // An OEM button can supply the legacy chord it replaces as an
++        // indivisible action. It must not enter shared physical-key state.
++        if let Some(chord) = event.source_chord() {
++            if let Some(target) = resolve_v318_oem_chord(self.capability_map.as_ref(), chord, cap) {
++                self.emit_mapped(vec![NativeEvent::new(target, event.get_value())])
++                    .await?;
++            }
++            return Ok(());
++        }
++
++        // Only use the MCU arrow fallback when neither mappings nor a keyboard
++        // target can consume the original key and a D-pad target is present.
++        if let Some(target) = oxp3_arrow::fallback(
++            &cap,
++            self.oxp3_arrow_sources.paired_keyboard(&device_id),
++            event.is_translated(),
++            self.translatable_capabilities.contains(&cap),
++            self.device_profile_config_map.contains_key(&cap),
++            self.targets.has_capability(&cap),
++            |mapped| self.targets.has_capability(mapped),
++        ) {
++            self.handle_event(NativeEvent::new_translated(cap, target, event.get_value()))
++                .await?;
++            return Ok(());
++        }
++
+         // Check if the event needs to be translated based on the
+         // capability map. Translated events will be re-enqueued, so this will
+         // return early.
+@@ -1430,6 +1503,10 @@ impl CompositeDevice {
+             }
+         }
+ 
++        self.emit_mapped(emit_queue).await
++    }
++
++    async fn emit_mapped(&mut self, emit_queue: Vec<NativeEvent>) -> Result<(), Box<dyn Error>> {
+         // Emit the translated events. If this translated event has been emitted
+         // very recently, delay sending subsequent events of the same type.
+         let sleep_time = Duration::from_millis(4);
+@@ -1665,6 +1742,7 @@ impl CompositeDevice {
+             self.source_devices_used.remove(idx);
+         };
+         self.source_devices_blocked.remove(&id);
++        self.oxp3_arrow_sources.remove(&id);
+         self.source_device_persistent_ids.remove(&id);
+ 
+         // Signal to DBus that source devices have changed
+@@ -1691,6 +1769,12 @@ impl CompositeDevice {
+         &mut self,
+         device: DeviceInfo,
+     ) -> Result<(), Box<dyn Error + Send + Sync>> {
++        let oxp3_port = match &device {
++            DeviceInfo::Udev(info) if info.subsystem() == "input" => {
++                crate::drivers::oxp_hid::hardware::input_port(&info.syspath())
++            }
++            _ => None,
++        };
+         // Check to see if this source device should be blocked.
+         let mut is_blocked = false;
+         let mut is_blocked_evdev = false;
+@@ -1779,6 +1863,9 @@ impl CompositeDevice {
+         // Get the capabilities of the source device.
+         let id = source_device.get_id();
+         let persistent_id = source_device.get_persistent_id();
++        if let Some(port) = oxp3_port {
++            self.oxp3_arrow_sources.add(id.clone(), port);
++        }
+         if !is_blocked {
+             // Get the input capabilities of the source device and keep track
+             // of them.
+@@ -2219,3 +2306,120 @@ impl CompositeDevice {
+         });
+     }
+ }
++
++#[cfg(test)]
++mod v318_atomic_tests {
++    use super::*;
++    use crate::input::capability::Keyboard;
++
++    fn key(k: Keyboard) -> Capability {
++        Capability::Keyboard(k)
++    }
++    fn button(b: GamepadButton) -> Capability {
++        Capability::Gamepad(Gamepad::Button(b))
++    }
++    fn map(target: &str) -> CapabilityMapConfig {
++        CapabilityMapConfig::from_yaml(format!(
++            r#"version: 1
++kind: CapabilityMap
++name: OXP3
++id: oxp3-installer
++mapping:
++  - name: Console key (Ctrl+Alt+Meta)
++    source_events:
++      - keyboard: KeyLeftCtrl
++      - keyboard: KeyLeftAlt
++      - keyboard: KeyLeftMeta
++    target_event:
++      gamepad:
++        button: QuickAccess
++  - name: Keyboard key (Ctrl+Meta+O)
++    source_events:
++      - keyboard: KeyLeftCtrl
++      - keyboard: KeyLeftMeta
++      - keyboard: KeyO
++    target_event:
++      gamepad:
++        button: {target}
++"#
++        ))
++        .unwrap()
++    }
++
++    #[test]
++    fn v318_ba02_uses_keyboard_even_when_legacy_chord_maps_to_r5() {
++        let keyboard_chord = [
++            key(Keyboard::KeyLeftCtrl),
++            key(Keyboard::KeyLeftMeta),
++            key(Keyboard::KeyO),
++        ];
++        let installed = map("RightPaddle2");
++        let fallback = button(GamepadButton::Keyboard);
++
++        // The ordinary legacy chord mapper remains unchanged for physical input.
++        assert_eq!(
++            resolve_source_chord(Some(&installed), &keyboard_chord, fallback.clone()),
++            Some(button(GamepadButton::RightPaddle2))
++        );
++        // V318 BA02 is an indivisible native OSK action and bypasses that mapping.
++        assert_eq!(
++            resolve_v318_oem_chord(Some(&installed), &keyboard_chord, fallback.clone()),
++            Some(fallback)
++        );
++    }
++
++    #[test]
++    fn v318_ba03_still_resolves_the_legacy_console_chord() {
++        let console_chord = [
++            key(Keyboard::KeyLeftCtrl),
++            key(Keyboard::KeyLeftAlt),
++            key(Keyboard::KeyLeftMeta),
++        ];
++        let installed = map("RightPaddle2");
++        assert_eq!(
++            resolve_v318_oem_chord(
++                Some(&installed),
++                &console_chord,
++                button(GamepadButton::QuickAccess),
++            ),
++            Some(button(GamepadButton::QuickAccess))
++        );
++    }
++
++    #[test]
++    fn resolves_installed_and_original_map_targets_independently() {
++        let upper = [
++            key(Keyboard::KeyLeftCtrl),
++            key(Keyboard::KeyLeftMeta),
++            key(Keyboard::KeyO),
++        ];
++        let lower = [
++            key(Keyboard::KeyLeftCtrl),
++            key(Keyboard::KeyLeftMeta),
++            key(Keyboard::KeyLeftAlt),
++        ];
++        let fallback = button(GamepadButton::Keyboard);
++        let installed = map("RightPaddle2");
++        let original = map("Keyboard");
++        assert_eq!(
++            resolve_source_chord(Some(&installed), &upper, fallback.clone()),
++            Some(button(GamepadButton::RightPaddle2))
++        );
++        assert_eq!(
++            resolve_source_chord(Some(&original), &upper, fallback.clone()),
++            Some(fallback.clone())
++        );
++        assert_eq!(
++            resolve_source_chord(Some(&installed), &lower, fallback.clone()),
++            Some(button(GamepadButton::QuickAccess))
++        );
++        assert_eq!(
++            resolve_source_chord(None, &upper, fallback.clone()),
++            Some(fallback.clone())
++        );
++        assert_eq!(
++            resolve_source_chord(Some(&installed), &[key(Keyboard::KeyO)], fallback),
++            None
++        );
++    }
++}
+diff --git a/src/input/composite_device/oxp3_arrow.rs b/src/input/composite_device/oxp3_arrow.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5cd9a9c68da39a256aa3aefc24268167ec440c2
+--- /dev/null
++++ b/src/input/composite_device/oxp3_arrow.rs
+@@ -0,0 +1,121 @@
++use crate::{
++    drivers::oxp_hid::hardware::InputPort,
++    input::capability::{Capability, Gamepad, GamepadButton, Keyboard},
++};
++use std::collections::HashMap;
++
++// Use both sources actually attached to this composite. The two ports can
++// enumerate in either order and can be detached independently.
++#[derive(Default, Debug)]
++pub(super) struct Ports(HashMap<String, InputPort>);
++impl Ports {
++    pub fn add(&mut self, id: String, port: InputPort) {
++        self.0.insert(id, port);
++    }
++    pub fn remove(&mut self, id: &str) {
++        self.0.remove(id);
++    }
++    pub fn paired_keyboard(&self, id: &str) -> bool {
++        let Some(InputPort::McuKeyboard(host)) = self.0.get(id) else {
++            return false;
++        };
++        self.0
++            .values()
++            .any(|p| matches!(p, InputPort::Receiver(receiver) if receiver == host))
++    }
++}
++
++pub(super) fn fallback(
++    cap: &Capability,
++    source: bool,
++    translated: bool,
++    capability_mapping: bool,
++    profile_mapping: bool,
++    keyboard_target: bool,
++    has_target: impl FnOnce(&Capability) -> bool,
++) -> Option<Capability> {
++    if !source || translated || capability_mapping || profile_mapping || keyboard_target {
++        return None;
++    }
++    let button = match cap {
++        Capability::Keyboard(Keyboard::KeyUp) => GamepadButton::DPadUp,
++        Capability::Keyboard(Keyboard::KeyDown) => GamepadButton::DPadDown,
++        Capability::Keyboard(Keyboard::KeyLeft) => GamepadButton::DPadLeft,
++        Capability::Keyboard(Keyboard::KeyRight) => GamepadButton::DPadRight,
++        _ => return None,
++    };
++    let mapped = Capability::Gamepad(Gamepad::Button(button));
++    has_target(&mapped).then_some(mapped)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn paired_only_while_both_ports_are_attached_in_either_order() {
++        for keyboard_first in [true, false] {
++            let mut ports = Ports::default();
++            let keyboard = InputPort::McuKeyboard("host-a".into());
++            let receiver = InputPort::Receiver("host-a".into());
++            ports.add("other".into(), InputPort::Receiver("host-b".into()));
++            if keyboard_first {
++                ports.add("keyboard".into(), keyboard);
++                assert!(!ports.paired_keyboard("keyboard"));
++                ports.add("receiver".into(), receiver);
++            } else {
++                ports.add("receiver".into(), receiver);
++                assert!(!ports.paired_keyboard("keyboard"));
++                ports.add("keyboard".into(), keyboard);
++            }
++            assert!(ports.paired_keyboard("keyboard"));
++            assert!(!ports.paired_keyboard("receiver"));
++            ports.remove("receiver");
++            assert!(!ports.paired_keyboard("keyboard"));
++        }
++        use crate::drivers::oxp_hid::hardware::mcu_keyboard_id;
++        assert!(mcu_keyboard_id("1a86", "fe00", "00"));
++        assert!(!mcu_keyboard_id("1a86", "fe00", "01"));
++        assert!(!mcu_keyboard_id("1a86", "fe02", "00"));
++    }
++    #[test]
++    fn arrows_route_only_when_no_other_consumer_exists() {
++        for (key, button) in [
++            (Keyboard::KeyUp, GamepadButton::DPadUp),
++            (Keyboard::KeyDown, GamepadButton::DPadDown),
++            (Keyboard::KeyLeft, GamepadButton::DPadLeft),
++            (Keyboard::KeyRight, GamepadButton::DPadRight),
++        ] {
++            let cap = Capability::Keyboard(key);
++            let target = Capability::Gamepad(Gamepad::Button(button));
++            for pressed in [true, false] {
++                let event = crate::input::event::native::NativeEvent::new(
++                    cap.clone(),
++                    crate::input::event::value::InputValue::Bool(pressed),
++                );
++                let mapped = fallback(
++                    &event.as_capability(),
++                    true,
++                    false,
++                    false,
++                    false,
++                    false,
++                    |v| *v == target,
++                )
++                .unwrap();
++                let result = crate::input::event::native::NativeEvent::new_translated(
++                    cap.clone(),
++                    mapped,
++                    event.get_value(),
++                );
++                assert_eq!(result.as_capability(), target);
++                assert_eq!(result.pressed(), pressed);
++            }
++            assert!(fallback(&cap, false, false, false, false, false, |_| true).is_none());
++            assert!(fallback(&cap, true, true, false, false, false, |_| true).is_none());
++            assert!(fallback(&cap, true, false, true, false, false, |_| true).is_none());
++            assert!(fallback(&cap, true, false, false, true, false, |_| true).is_none());
++            assert!(fallback(&cap, true, false, false, false, true, |_| true).is_none());
++            assert!(fallback(&cap, true, false, false, false, false, |_| false).is_none());
++        }
++    }
++}
+diff --git a/src/input/composite_device/targets.rs b/src/input/composite_device/targets.rs
+index f433c3ace8d0f300caf2cb0553fb64c9b7f27275..ecce23ee5684dfcdc31cbe4d274322586ca3a9a6 100644
+--- a/src/input/composite_device/targets.rs
++++ b/src/input/composite_device/targets.rs
+@@ -298,6 +298,16 @@ impl CompositeDeviceTargets {
+         Ok(kinds_running)
+     }
+ 
++    pub(super) fn has_capability(&self, capability: &Capability) -> bool {
++        self.target_devices_by_capability
++            .get(capability)
++            .map_or(false, |paths| {
++                paths
++                    .iter()
++                    .any(|path| self.target_devices.contains_key(path))
++            })
++    }
++
+     /// Write the given event to all target devices that are capable of emitting
+     /// this event.
+     pub async fn write_event(&self, event: NativeEvent) {
+diff --git a/src/input/event/native.rs b/src/input/event/native.rs
+index 07aae4f409f0e920fccf900d014ac5f91c40174d..0f4892465b5b526271cbb099dc70c1879307b56a 100644
+--- a/src/input/event/native.rs
++++ b/src/input/event/native.rs
+@@ -23,6 +23,7 @@ pub struct NativeEvent {
+     /// as performance metrics and metadata. `Box<>` is used to allocate the
+     /// context on the heap to reduce the size of [NativeEvent].
+     context: Option<Box<EventContext>>,
++    source_chord: Option<Box<[Capability]>>,
+ }
+ 
+ impl NativeEvent {
+@@ -33,6 +34,7 @@ impl NativeEvent {
+             value,
+             source_capability: None,
+             context: None,
++            source_chord: None,
+         }
+     }
+ 
+@@ -48,6 +50,7 @@ impl NativeEvent {
+             source_capability: Some(source_capability),
+             value,
+             context: None,
++            source_chord: None,
+         }
+     }
+ 
+@@ -56,6 +59,15 @@ impl NativeEvent {
+         self.capability.clone()
+     }
+ 
++    /// An indivisible hardware action equivalent to a legacy source chord.
++    pub fn set_source_chord(&mut self, chord: Vec<Capability>) {
++        self.source_chord = Some(chord.into_boxed_slice());
++    }
++
++    pub fn source_chord(&self) -> Option<&[Capability]> {
++        self.source_chord.as_deref()
++    }
++
+     /// Returns the value of this event
+     pub fn get_value(&self) -> InputValue {
+         self.value.clone()
+@@ -140,6 +152,7 @@ impl NativeEvent {
+             value,
+             source_capability: None,
+             context: None,
++            source_chord: None,
+         }
+     }
+ }
+@@ -154,6 +167,7 @@ impl From<EvdevEvent> for NativeEvent {
+             value,
+             source_capability: None,
+             context: None,
++            source_chord: None,
+         }
+     }
+ }
+diff --git a/src/input/source/evdev/gamepad.rs b/src/input/source/evdev/gamepad.rs
+index de2661f3605ff4dd1d2637304e0e45192516a398..171702088b2a6c3f1eee5afc36cc2130c550c386 100644
+--- a/src/input/source/evdev/gamepad.rs
++++ b/src/input/source/evdev/gamepad.rs
+@@ -37,6 +37,7 @@ pub struct GamepadEventDevice {
+     ff_effects_deck: Option<i16>,
+     ff_effects_rumble: Option<i16>,
+     hat_state: HashMap<AbsoluteAxisCode, i32>,
++    fix_v318_hat: bool,
+ }
+ 
+ impl GamepadEventDevice {
+@@ -45,6 +46,7 @@ impl GamepadEventDevice {
+         device_info: UdevDevice,
+         capability_map: Option<CapabilityMapConfigV2>,
+     ) -> Result<Self, Box<dyn Error + Send + Sync>> {
++        let fix_v318_hat = is_oxp3_v318(&device_info);
+         let path = device_info.devnode();
+         log::debug!("Opening device at: {}", path);
+         let mut device = Device::open(path.clone())?;
+@@ -76,6 +78,7 @@ impl GamepadEventDevice {
+             ff_effects_deck: None,
+             ff_effects_rumble: None,
+             hat_state: HashMap::new(),
++            fix_v318_hat,
+         })
+     }
+ 
+@@ -130,6 +133,18 @@ impl GamepadEventDevice {
+         Some(native_event)
+     }
+ 
++    // Reuse the upstream stateful translation for both edges of a reversal.
++    fn translate_into(&mut self, event: InputEvent, output: &mut Vec<NativeEvent>) {
++        if let Some(neutral) = reversal_neutral(&event, &self.hat_state, self.fix_v318_hat) {
++            if let Some(release) = self.translate(neutral) {
++                output.push(release);
++            }
++        }
++        if let Some(translated) = self.translate(event) {
++            output.push(translated);
++        }
++    }
++
+     /// Process dualsense force feedback output reports
+     fn process_dualsense_ff(
+         &mut self,
+@@ -460,11 +475,9 @@ impl SourceInputDevice for GamepadEventDevice {
+ 
+         // Convert the events into native events if no translator exists
+         if self.translator.is_none() {
+-            let translated_events: Vec<NativeEvent> = events
+-                .into_iter()
+-                .filter_map(|e| self.translate(e))
+-                .collect();
+-            native_events.extend(translated_events);
++            for event in events {
++                self.translate_into(event, &mut native_events);
++            }
+             return Ok(native_events);
+         }
+ 
+@@ -487,11 +500,9 @@ impl SourceInputDevice for GamepadEventDevice {
+         }
+ 
+         // Translate any untranslated events using the legacy method
+-        let translated_events: Vec<NativeEvent> = untranslated_events
+-            .into_iter()
+-            .filter_map(|e| self.translate(e))
+-            .collect();
+-        native_events.extend(translated_events);
++        for event in untranslated_events {
++            self.translate_into(event, &mut native_events);
++        }
+ 
+         Ok(native_events)
+     }
+@@ -727,6 +738,125 @@ impl Debug for GamepadEventDevice {
+     }
+ }
+ 
++// Restrict this workaround to the identified V318 receiver on ONEXPLAYER models.
++fn is_oxp3_v318(device: &UdevDevice) -> bool {
++    use crate::drivers::oxp_hid::hardware::{input_port, InputPort};
++    matches!(input_port(&device.syspath()), Some(InputPort::Receiver(_)))
++}
++
++fn reversal_neutral(
++    event: &InputEvent,
++    hat_state: &HashMap<AbsoluteAxisCode, i32>,
++    enabled: bool,
++) -> Option<InputEvent> {
++    if !enabled || event.event_type() != EventType::ABSOLUTE {
++        return None;
++    }
++    let axis = AbsoluteAxisCode(event.code());
++    if !matches!(
++        axis,
++        AbsoluteAxisCode::ABS_HAT0X | AbsoluteAxisCode::ABS_HAT0Y
++    ) {
++        return None;
++    }
++    let old = *hat_state.get(&axis).unwrap_or(&0);
++    if matches!((old, event.value()), (-1, 1) | (1, -1)) {
++        Some(InputEvent::new(EventType::ABSOLUTE.0, event.code(), 0))
++    } else {
++        None
++    }
++}
++
++#[cfg(test)]
++mod v318_hat_tests {
++    use super::*;
++
++    // Exercise the same raw-to-native conversion and remembered hat state used
++    // by translate(), using the real xpad hat range.
++    fn feed(
++        state: &mut HashMap<AbsoluteAxisCode, i32>,
++        axis: AbsoluteAxisCode,
++        value: i32,
++        enabled: bool,
++    ) -> Vec<(Capability, bool)> {
++        let event = InputEvent::new(EventType::ABSOLUTE.0, axis.0, value);
++        let neutral = reversal_neutral(&event, state, enabled);
++        let mut output = Vec::new();
++        for event in neutral.into_iter().chain(std::iter::once(event)) {
++            let old = state.insert(axis, event.value()).unwrap_or(0);
++            let mut raw: EvdevEvent = event.into();
++            raw.set_abs_info(AbsInfo::new(0, -1, 1, 0, 0, 1));
++            let native = NativeEvent::from_evdev_raw(raw, Some(old));
++            output.push((native.as_capability(), native.pressed()));
++        }
++        output
++    }
++    fn button(button: GamepadButton, pressed: bool) -> (Capability, bool) {
++        (Capability::Gamepad(Gamepad::Button(button)), pressed)
++    }
++
++    #[test]
++    fn reversals_release_old_before_pressing_new_on_both_axes() {
++        for (axis, negative, positive) in [
++            (
++                AbsoluteAxisCode::ABS_HAT0X,
++                GamepadButton::DPadLeft,
++                GamepadButton::DPadRight,
++            ),
++            (
++                AbsoluteAxisCode::ABS_HAT0Y,
++                GamepadButton::DPadUp,
++                GamepadButton::DPadDown,
++            ),
++        ] {
++            let mut state = HashMap::new();
++            assert_eq!(
++                feed(&mut state, axis, -1, true),
++                vec![button(negative.clone(), true)]
++            );
++            assert_eq!(
++                feed(&mut state, axis, 1, true),
++                vec![
++                    button(negative.clone(), false),
++                    button(positive.clone(), true)
++                ]
++            );
++            assert_eq!(
++                feed(&mut state, axis, -1, true),
++                vec![button(positive, false), button(negative.clone(), true)]
++            );
++            assert_eq!(
++                feed(&mut state, axis, 0, true),
++                vec![button(negative, false)]
++            );
++        }
++    }
++
++    #[test]
++    fn diagonal_axes_are_independent_and_legacy_reversal_reproduces_missing_release() {
++        let mut state = HashMap::new();
++        let x = AbsoluteAxisCode::ABS_HAT0X;
++        let y = AbsoluteAxisCode::ABS_HAT0Y;
++        feed(&mut state, x, -1, true);
++        feed(&mut state, y, -1, true);
++        assert_eq!(
++            feed(&mut state, x, 1, true),
++            vec![
++                button(GamepadButton::DPadLeft, false),
++                button(GamepadButton::DPadRight, true)
++            ]
++        );
++        assert_eq!(
++            feed(&mut state, y, 0, true),
++            vec![button(GamepadButton::DPadUp, false)]
++        );
++        assert_eq!(
++            feed(&mut state, x, -1, false),
++            vec![button(GamepadButton::DPadLeft, true)]
++        );
++    }
++}
++
+ // Returns a value between 0.0 and 1.0 based on the given value with its
+ // maximum.
+ fn normalize_unsigned_value(raw_value: f64, max: f64) -> f64 {
+diff --git a/src/input/source/hidraw/oxp_hid.rs b/src/input/source/hidraw/oxp_hid.rs
+index 048bc1a570a75e1b78004fb754c205e2d1caa3e4..3fb799e18f9cf2cf29ae3899f1b3547eba57e6b3 100644
+--- a/src/input/source/hidraw/oxp_hid.rs
++++ b/src/input/source/hidraw/oxp_hid.rs
+@@ -3,7 +3,7 @@ use std::{error::Error, fmt::Debug};
+ use crate::{
+     drivers::oxp_hid::{driver::Driver, event},
+     input::{
+-        capability::{Capability, Gamepad, GamepadButton},
++        capability::{Capability, Gamepad, GamepadButton, Keyboard},
+         event::{native::NativeEvent, value::InputValue},
+         output_capability::OutputCapability,
+         output_event::OutputEvent,
+@@ -30,13 +30,25 @@ impl SourceInputDevice for OxpHid {
+         let events = self.driver.poll()?;
+         let native_events = translate_events(events);
+         for ev in &native_events {
+-            log::debug!("OXP HID → NativeEvent: {:?} = {:?}", ev.as_capability(), ev.get_value());
++            log::debug!(
++                "OXP HID → NativeEvent: {:?} = {:?}",
++                ev.as_capability(),
++                ev.get_value()
++            );
+         }
+         Ok(native_events)
+     }
+ 
+     fn get_capabilities(&self) -> Result<Vec<Capability>, InputError> {
+-        Ok(CAPABILITIES.into())
++        let mut capabilities = CAPABILITIES.to_vec();
++        if self.driver.has_v318_capabilities() {
++            for capability in V318_CAPABILITIES {
++                if !capabilities.contains(capability) {
++                    capabilities.push(capability.clone());
++                }
++            }
++        }
++        Ok(capabilities)
+     }
+ }
+ 
+@@ -63,6 +75,22 @@ fn translate_events(events: Vec<event::Event>) -> Vec<NativeEvent> {
+ fn translate_event(event: event::Event) -> NativeEvent {
+     match event {
+         event::Event::Button(button) => translate_button(button),
++        event::Event::Chord(chord, pressed) => {
++            let (last, fallback) = match chord {
++                event::Chord::Keyboard => (Keyboard::KeyO, GamepadButton::Keyboard),
++                event::Chord::Console => (Keyboard::KeyLeftAlt, GamepadButton::QuickAccess),
++            };
++            let mut native = NativeEvent::new(
++                Capability::Gamepad(Gamepad::Button(fallback)),
++                InputValue::Bool(pressed),
++            );
++            native.set_source_chord(vec![
++                Capability::Keyboard(Keyboard::KeyLeftCtrl),
++                Capability::Keyboard(Keyboard::KeyLeftMeta),
++                Capability::Keyboard(last),
++            ]);
++            native
++        }
+     }
+ }
+ 
+@@ -85,3 +113,9 @@ pub const CAPABILITIES: &[Capability] = &[
+     Capability::Gamepad(Gamepad::Button(GamepadButton::Keyboard)),
+     Capability::Gamepad(Gamepad::Button(GamepadButton::Guide)),
+ ];
++
++// Advertise the no-map defaults before the receiver has enumerated.
++pub const V318_CAPABILITIES: &[Capability] = &[
++    Capability::Gamepad(Gamepad::Button(GamepadButton::Keyboard)),
++    Capability::Gamepad(Gamepad::Button(GamepadButton::QuickAccess)),
++];
+diff --git a/src/input/target/steam_deck_uhid.rs b/src/input/target/steam_deck_uhid.rs
+index 0f084423d419d7d5496b0af07b5c136da1712a6c..e0bb7fdf43e6cafdb3e25aa0bae69adc46bece59 100644
+--- a/src/input/target/steam_deck_uhid.rs
++++ b/src/input/target/steam_deck_uhid.rs
+@@ -178,6 +178,33 @@ impl SteamDeckUhidDevice {
+                         self.queued_events.push(guide);
+                         self.queued_events.push(bumpr);
+                     }
++                    // The Deck's UHID report has no keyboard button; synthesize
++                    // Steam+X (Guide + North) to open the on-screen keyboard.
++                    GamepadButton::Keyboard => {
++                        let pressed = event.pressed();
++                        let guide = NativeEvent::new(
++                            Capability::Gamepad(Gamepad::Button(GamepadButton::Guide)),
++                            event.get_value(),
++                        );
++                        let north = NativeEvent::new(
++                            Capability::Gamepad(Gamepad::Button(GamepadButton::North)),
++                            event.get_value(),
++                        );
++
++                        let (guide, north) = if pressed {
++                            let guide = ScheduledNativeEvent::new(guide, Duration::from_millis(0));
++                            let north = ScheduledNativeEvent::new(north, Duration::from_millis(160));
++                            (guide, north)
++                        } else {
++                            let guide =
++                                ScheduledNativeEvent::new(guide, Duration::from_millis(240));
++                            let north = ScheduledNativeEvent::new(north, Duration::from_millis(160));
++                            (guide, north)
++                        };
++
++                        self.queued_events.push(guide);
++                        self.queued_events.push(north);
++                    }
+                     _ => (),
+                 },
+                 Gamepad::Axis(axis) => match axis {
+@@ -790,6 +817,7 @@ impl TargetInputDevice for SteamDeckUhidDevice {
+             Capability::Gamepad(Gamepad::Button(GamepadButton::DPadUp)),
+             Capability::Gamepad(Gamepad::Button(GamepadButton::East)),
+             Capability::Gamepad(Gamepad::Button(GamepadButton::Guide)),
++            Capability::Gamepad(Gamepad::Button(GamepadButton::Keyboard)),
+             Capability::Gamepad(Gamepad::Button(GamepadButton::LeftBumper)),
+             Capability::Gamepad(Gamepad::Button(GamepadButton::LeftPaddle1)),
+             Capability::Gamepad(Gamepad::Button(GamepadButton::LeftPaddle2)),

@@ -175,10 +175,38 @@
       "sources": [
         "brands/onexplayer/common/scripts/input_profile.py",
         "brands/onexplayer/common/scripts/input-profile.yaml",
-        "brands/onexplayer/common/scripts/input-profile.conf"
+        "brands/onexplayer/common/scripts/input-profile.conf",
+        "brands/onexplayer/oxp3/current/v318-input/source.json",
+        "brands/onexplayer/oxp3/current/v318-input/inputplumber-0.78.0-oxp3-v318.patch",
+        "brands/onexplayer/oxp3/current/v318-input/build.py",
+        "brands/onexplayer/oxp3/current/v318-input/deploy.py",
+        "brands/onexplayer/oxp3/current/v318-input/launch.sh",
+        "brands/onexplayer/oxp3/current/v318-input/COPYING",
+        "brands/onexplayer/oxp3/current/v318-input/compatibility.md"
       ],
       "status": "source_reference_only",
       "notes": "核对唯一 1a86:fe00 MCU 接口 02；另需原公开 hid-oxp 模块和 capability map。"
+    },
+    {
+      "id": "input-diagnostic",
+      "name": "OP3 手柄输入试装",
+      "recommendation": "optional",
+      "default": false,
+      "dependencies": [
+        "input"
+      ],
+      "sources": [
+        "brands/onexplayer/oxp3/current/v318-input/boot-test.py",
+        "brands/onexplayer/oxp3/current/v318-input/manage.py",
+        "brands/onexplayer/oxp3/current/v318-input/model-menu.sh",
+        "brands/onexplayer/oxp3/current/v318-input/model-runtime.SHA256SUMS",
+        "brands/onexplayer/oxp3/current/v318-input/model-install.json",
+        "brands/onexplayer/oxp3/current/v318-input/model-package-lock.json",
+        "brands/onexplayer/oxp3/current/v318-input/MODEL-TEST.md",
+        "brands/onexplayer/oxp3/current/v318-input/build-toon-model.py"
+      ],
+      "status": "external_locked_runtime",
+      "notes": "安装诊断工具。手动启用后仅本次开机临时接管输入服务。"
     },
     {
       "id": "multifunction",
