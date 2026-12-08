@@ -38,14 +38,19 @@ class BuilderTests(unittest.TestCase):
         folder.mkdir(parents=True)
         raw = b'synthetic input\n'
         sha = hashlib.sha256(raw).hexdigest()
-        source = builder.PREFIX + 'test'
-        lock = dict(schema_version=1, kind='Oxp3InputDiagnosticModelLock', version='2026.12.08.1-localtest.input-diagnostic',
-            base_brand={}, inputs=[dict(origin='canonical', path='test-input', source=source, size=len(raw), sha256=sha)])
+        files = []
+        inputs = []
+        for index, (target, mode) in enumerate(builder.STARTUP_TARGETS.items()):
+            source = builder.PREFIX + str(index)
+            files.append(dict(source=source, target=target, size=len(raw), sha256=sha, mode=mode))
+            inputs.append(dict(origin='canonical', path='test-input', source=source, size=len(raw), sha256=sha))
+        lock = dict(schema_version=1, kind='Oxp3ControllerInputModelLock', version='2026.12.08.2-localtest.controller-input',
+            base_brand={}, inputs=inputs)
         lock_raw = json.dumps(lock).encode()
         (folder / 'model-package-lock.json').write_bytes(lock_raw)
         component = dict(schema_version=1, kind='ComponentManifest', id=builder.IDENTITY, version='1.0.0',
-            default=False, optional=True, requires=['oxp3:legacy-adaptation'], conflicts=[], hooks={},
-            files=[dict(source=source, target='var/lib/boiler/oxp3/input-diagnostic/test', size=len(raw), sha256=sha, mode=420)])
+            default=True, optional=True, requires=['oxp3:legacy-adaptation'], conflicts=[], hooks={},
+            files=files)
         (folder / 'model-install.json').write_text(json.dumps(component))
         (self.repo / 'test-input').write_bytes(raw)
         guide = dict(package=dict(definitions=[dict(id=builder.IDENTITY, source='adaptations/brands/onexplayer/oxp3/current/v318-input/model-install.json',

@@ -170,7 +170,7 @@
       "id": "input",
       "name": "背键驱动 · M1/L4、M2/R4、Home/L5",
       "recommendation": "recommended",
-      "default": false,
+      "default": true,
       "dependencies": [],
       "sources": [
         "brands/onexplayer/common/scripts/input_profile.py",
@@ -188,25 +188,25 @@
       "notes": "核对唯一 1a86:fe00 MCU 接口 02；另需原公开 hid-oxp 模块和 capability map。"
     },
     {
-      "id": "input-diagnostic",
-      "name": "OP3 手柄输入试装",
-      "recommendation": "optional",
-      "default": false,
+      "id": "controller-input",
+      "name": "OP3 手柄输入更新",
+      "recommendation": "recommended",
+      "default": true,
       "dependencies": [
         "input"
       ],
       "sources": [
-        "brands/onexplayer/oxp3/current/v318-input/boot-test.py",
-        "brands/onexplayer/oxp3/current/v318-input/manage.py",
-        "brands/onexplayer/oxp3/current/v318-input/model-menu.sh",
-        "brands/onexplayer/oxp3/current/v318-input/model-runtime.SHA256SUMS",
+        "brands/onexplayer/oxp3/current/v318-input/persistent-launch.py",
+        "brands/onexplayer/oxp3/current/v318-input/controller-input.service.conf",
+        "brands/onexplayer/oxp3/current/v318-input/controller-input.target.conf",
+        "brands/onexplayer/oxp3/current/v318-input/controller-input-legacy-steam.conf",
         "brands/onexplayer/oxp3/current/v318-input/model-install.json",
         "brands/onexplayer/oxp3/current/v318-input/model-package-lock.json",
         "brands/onexplayer/oxp3/current/v318-input/MODEL-TEST.md",
         "brands/onexplayer/oxp3/current/v318-input/build-toon-model.py"
       ],
       "status": "external_locked_runtime",
-      "notes": "安装诊断工具。手动启用后仅本次开机临时接管输入服务。"
+      "notes": "默认安装并在每次开机加载。驱动启动失败时回退到原系统驱动。"
     },
     {
       "id": "multifunction",

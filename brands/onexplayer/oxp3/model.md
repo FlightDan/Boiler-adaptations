@@ -20,7 +20,7 @@
 | desktop-hdr | KDE 桌面 HDR（OXP3 472/1100） | 可选 | OXP3 传统桌面映射需固定 KWin/ABI 和完整原生运行时；X2mini 的安全试用入口按机型检查跳过，不作为 OXP3 功能。 |
 | keyboard | KDE 屏幕键盘配置 | 可选 | 按 KDE 会话与目标软件检查；验证实际输入及恢复。 |
 | input | 背键驱动 · M1/L4、M2/R4、Home/L5 | 推荐 | 核对唯一 1a86:fe00 MCU 接口 02；另需原公开 hid-oxp 模块和 capability map。 |
-| input-diagnostic | OP3 手柄输入试装 | 可选 | 安装诊断工具。手动启用后仅本次开机临时接管输入服务；依赖：input |
+| controller-input | OP3 手柄输入更新 | 推荐 | 默认安装并在每次开机加载。驱动启动失败时回退到原系统驱动；依赖：input |
 | multifunction | 多功能键映射为 R5 | 推荐 | 沿用现有按键模板；逐键验证实体键位；依赖：input |
 | gyro | BMI260 陀螺仪（新装需校准） | 推荐 | Source reference only; verify BMI260 identity, kernel and InputPlumber compatibility before installation or calibration.；依赖：input |
 | xe-dsb | OXP3 显示兼容修复 · 暂停 DSB | 条件适用 | 仅 OXP3 对应显示问题；保留现有精确系统/内核限制。 |

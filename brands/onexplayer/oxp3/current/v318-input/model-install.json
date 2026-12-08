@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "kind": "ComponentManifest",
-  "id": "oxp3:input-diagnostic",
-  "version": "2026.12.08.1",
+  "id": "oxp3:controller-input",
+  "version": "2026.12.08.2",
   "name": {
-    "zh": "OP3 手柄输入试装",
-    "en": "OP3 controller input trial"
+    "zh": "OP3 手柄输入更新",
+    "en": "OP3 controller input update"
   },
   "description": {
-    "zh": "安装可手动运行的手柄诊断工具。试装驱动仅在本次开机生效。",
-    "en": "Install the controller diagnostic tools. The test driver only runs for the current boot when activated manually."
+    "zh": "默认安装，开机自动加载新版手柄驱动。新版驱动启动失败时回退到原驱动。",
+    "en": "Installs by default and loads the updated controller driver on every boot, with fallback to the prior system driver on startup failure."
   },
   "optional": true,
-  "default": false,
+  "default": true,
   "requires": [
     "oxp3:legacy-adaptation"
   ],
@@ -29,136 +29,122 @@
   },
   "files": [
     {
-      "source": "payload/oxp3/input-diagnostic/input/deploy.py",
-      "size": 5482,
-      "sha256": "e19f141f0c4da8dcafce6315722e6d214703e978e9950d95d1f5d3c49fde62ff",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/input/deploy.py",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/input/launch.sh",
-      "size": 1523,
-      "sha256": "9bc2a7e7aa716f99bd250fab2f895e114ac6b8ed266d7e6d4b1eb21fe525e3a2",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/input/launch.sh",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/input/inputplumber-stock",
+      "source": "payload/oxp3/controller-input/input/inputplumber-stock",
       "size": 10709216,
       "sha256": "e7349c9d387b5cceb8dd9c4fc187de00cc5d245cee300e505b6641e4bc64f83a",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/input/inputplumber-stock",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/input/inputplumber-gyro",
-      "size": 10730744,
-      "sha256": "92bccb53f155c14415de18f165848ef0c35a474dd14f41057586a079eb312805",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/input/inputplumber-gyro",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/input/SHA256SUMS",
-      "size": 321,
-      "sha256": "94ce6d40ae2237343fcfa9f8cc6a19493216b1717ecc926eb973709fc62c47fc",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/input/SHA256SUMS",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/manage.py",
-      "size": 12122,
-      "sha256": "941c87337bfcbb1f7d84d71419b32806eeda54a995714093767c4c7fc65e799e",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/manage.py",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/boot-test.py",
-      "size": 9781,
-      "sha256": "7efb4921ff759dcfed76748a677aedd004da8355d1a8db683b65fe97c5521ab1",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/boot-test.py",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/MODEL-TEST.md",
-      "size": 1168,
-      "sha256": "794cf78a3f37d5b098805428e4b1b7d1d5ba9447810ded19fbd05d49a282b364",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/MODEL-TEST.md",
-      "mode": 420
-    },
-    {
-      "source": "payload/oxp3/input-diagnostic/op3-input-menu.sh",
-      "size": 996,
-      "sha256": "28167c6e7791d6a5d2528e1d568f5f0b93c0f164d1d559489055b9dafc49d4e8",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/op3-input-menu.sh",
+      "target": "var/lib/boiler/oxp3/controller-input/input/inputplumber-stock",
       "mode": 493
     },
     {
-      "source": "payload/oxp3/input-diagnostic/SHA256SUMS",
-      "size": 583,
-      "sha256": "348275a1b2cdee26df2b44f7cbf92e7ead000cab246302803bb65673c3a48065",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/SHA256SUMS",
+      "source": "payload/oxp3/controller-input/input/inputplumber-gyro",
+      "size": 10730744,
+      "sha256": "92bccb53f155c14415de18f165848ef0c35a474dd14f41057586a079eb312805",
+      "target": "var/lib/boiler/oxp3/controller-input/input/inputplumber-gyro",
+      "mode": 493
+    },
+    {
+      "source": "payload/oxp3/controller-input/input/SHA256SUMS",
+      "size": 321,
+      "sha256": "94ce6d40ae2237343fcfa9f8cc6a19493216b1717ecc926eb973709fc62c47fc",
+      "target": "var/lib/boiler/oxp3/controller-input/input/SHA256SUMS",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/COPYING",
+      "source": "payload/oxp3/controller-input/persistent-launch.py",
+      "size": 5508,
+      "sha256": "10d7919cfda6478090043fbc758b10606e37897a2965ee5296bb669fbab1cbd8",
+      "target": "var/lib/boiler/oxp3/controller-input/persistent-launch.py",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/MODEL-TEST.md",
+      "size": 1152,
+      "sha256": "31dca57bc702b2a227a5a89a7aba17428ec1af7e3937ff528d1c880965fa6430",
+      "target": "var/lib/boiler/oxp3/controller-input/MODEL-TEST.md",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/systemd/controller-input.service.conf",
+      "size": 152,
+      "sha256": "5b9c0bcc54bf33dd4eb7042e012b843ca36ca31052fb8b9136161d4c3a6b6d8f",
+      "target": "etc/systemd/system/inputplumber.service.d/zzzz-boiler-oxp3-controller-input.conf",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/systemd/controller-input.target.conf",
+      "size": 34,
+      "sha256": "afe3902f717ceec5b8cdd570b6d66e4ca4f37134ea75738c74073652a6c0eeb0",
+      "target": "etc/systemd/system/multi-user.target.d/97-boiler-oxp3-controller-input.conf",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/systemd/controller-input-legacy-steam.conf",
+      "size": 87,
+      "sha256": "2cc760dd05e9ed1567ee041cd4b0b61ccbb3e3045fce8b82614022d8e57c48bf",
+      "target": "etc/systemd/user/boiler-oxp3-steam-keyboard.service.d/zzzz-boiler-oxp3-controller-input.conf",
+      "mode": 420
+    },
+    {
+      "source": "payload/oxp3/controller-input/source/COPYING",
       "size": 35150,
       "sha256": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/COPYING",
+      "target": "var/lib/boiler/oxp3/controller-input/source/COPYING",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/build.py",
+      "source": "payload/oxp3/controller-input/source/build.py",
       "size": 2932,
       "sha256": "783c5fd3e19356dd244808863866aa6f7beeadb7766781d0a2d4a31992a01df0",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/build.py",
+      "target": "var/lib/boiler/oxp3/controller-input/source/build.py",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/deploy.py",
+      "source": "payload/oxp3/controller-input/source/deploy.py",
       "size": 5482,
       "sha256": "e19f141f0c4da8dcafce6315722e6d214703e978e9950d95d1f5d3c49fde62ff",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/deploy.py",
+      "target": "var/lib/boiler/oxp3/controller-input/source/deploy.py",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/launch.sh",
+      "source": "payload/oxp3/controller-input/source/launch.sh",
       "size": 1523,
       "sha256": "9bc2a7e7aa716f99bd250fab2f895e114ac6b8ed266d7e6d4b1eb21fe525e3a2",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/launch.sh",
+      "target": "var/lib/boiler/oxp3/controller-input/source/launch.sh",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/source.json",
+      "source": "payload/oxp3/controller-input/source/source.json",
       "size": 591,
       "sha256": "241a50f5fabf52c8020c14aca4377577f890c0fbe9c4b193bb1a9db441ff71c9",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/source.json",
+      "target": "var/lib/boiler/oxp3/controller-input/source/source.json",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/inputplumber-0.78.0-oxp3-v318.patch",
+      "source": "payload/oxp3/controller-input/source/inputplumber-0.78.0-oxp3-v318.patch",
       "size": 51032,
       "sha256": "0885e14c8151aec730b0bbe736281331f27ef74a3cf6b2c58b6fd9c7e09f20db",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/inputplumber-0.78.0-oxp3-v318.patch",
+      "target": "var/lib/boiler/oxp3/controller-input/source/inputplumber-0.78.0-oxp3-v318.patch",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/InputPlumber-v0.78.0.tar.gz",
+      "source": "payload/oxp3/controller-input/source/InputPlumber-v0.78.0.tar.gz",
       "size": 434387,
       "sha256": "65ad2d2b4a26a09c62c791406a5f413c329207e98d6f7785966ad772e153b4c6",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/InputPlumber-v0.78.0.tar.gz",
+      "target": "var/lib/boiler/oxp3/controller-input/source/InputPlumber-v0.78.0.tar.gz",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/inputplumber-0.78.0-oxp3-gyro.patch",
+      "source": "payload/oxp3/controller-input/source/inputplumber-0.78.0-oxp3-gyro.patch",
       "size": 31057,
       "sha256": "e1fd31a17aaacb4bb35b1158dae4471f0ea74f21861ef581ac9985bba9d1bc2d",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/inputplumber-0.78.0-oxp3-gyro.patch",
+      "target": "var/lib/boiler/oxp3/controller-input/source/inputplumber-0.78.0-oxp3-gyro.patch",
       "mode": 420
     },
     {
-      "source": "payload/oxp3/input-diagnostic/source/LICENSE-AGPL-3.0",
+      "source": "payload/oxp3/controller-input/source/LICENSE-AGPL-3.0",
       "size": 34523,
       "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
-      "target": "var/lib/boiler/oxp3/input-diagnostic/source/LICENSE-AGPL-3.0",
+      "target": "var/lib/boiler/oxp3/controller-input/source/LICENSE-AGPL-3.0",
       "mode": 420
     }
   ]
